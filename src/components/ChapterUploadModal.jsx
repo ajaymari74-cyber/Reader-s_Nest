@@ -190,14 +190,13 @@ export default function ChapterUploadModal({
                   <p className="mt-2 max-w-xl text-[13px] leading-6 text-ink-600">
                     Your chapter has been sent to the{' '}
                     <strong className="font-semibold text-ink-900">
-                      Website Owner
+                      Editorial Board
                     </strong>{' '}
                     for approval. Once approved, the{' '}
                     <strong className="font-semibold text-ink-900">
                       ₹{receipt.feeAmount.toLocaleString('en-IN')}
                     </strong>{' '}
-                    payment page will unlock inside your Writer Tracking
-                    section.
+                    payment page will unlock inside your Author Portal.
                   </p>
                 </div>
               </div>
@@ -345,7 +344,7 @@ export default function ChapterUploadModal({
                   className="btn btn-primary w-full sm:w-auto"
                 >
                   <ShieldCheck className="h-4 w-4 text-brass-300" aria-hidden="true" />
-                  Owner Approval Portal
+                  Editorial Approval Desk
                 </button>
               </div>
             </div>

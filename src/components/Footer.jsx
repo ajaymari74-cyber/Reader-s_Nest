@@ -1,12 +1,11 @@
 import {
   ArrowUpRight,
   BookOpen,
-  BookOpenCheck,
   CheckCircle2,
   Mail,
+  Maximize2,
   MessageCircle,
   Phone,
-  ShieldCheck,
   Upload,
 } from 'lucide-react';
 import './Footer.css';
@@ -21,8 +20,6 @@ const EXPLORE_LINKS = [
 export default function Footer({
   onNavigate,
   onOpenUpload,
-  onOpenWriterPortal,
-  onOpenOwnerPortal,
   onOpenPoster,
 }) {
   return (
@@ -70,25 +67,14 @@ export default function Footer({
             </button>
             <button
               type="button"
-              onClick={onOpenWriterPortal}
+              onClick={onOpenPoster}
               className="btn btn-outline-light h-11 w-full rounded-full px-5 text-[13.5px] sm:w-auto"
             >
-              <BookOpenCheck
+              <Maximize2
                 className="h-4 w-4 text-brass-300"
                 aria-hidden="true"
               />
-              Writer Login
-            </button>
-            <button
-              type="button"
-              onClick={onOpenOwnerPortal}
-              className="btn btn-outline-light h-11 w-full rounded-full px-5 text-[13.5px] sm:w-auto"
-            >
-              <ShieldCheck
-                className="h-4 w-4 text-brass-300"
-                aria-hidden="true"
-              />
-              Owner Login
+              Official Brochure
             </button>
           </div>
         </div>
@@ -224,21 +210,10 @@ export default function Footer({
                 <li>
                   <button
                     type="button"
-                    onClick={onOpenWriterPortal}
-                    className="inline-flex items-center gap-1.5 text-left text-[13.5px] text-sand-100 transition-colors hover:text-white"
+                    onClick={() => onNavigate('volumes')}
+                    className="text-left text-[13.5px] text-sand-100 transition-colors hover:text-white"
                   >
-                    <BookOpenCheck className="h-3.5 w-3.5 shrink-0 text-brass-300" aria-hidden="true" />
-                    <span>Writer Tracking</span>
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={onOpenOwnerPortal}
-                    className="inline-flex items-center gap-1.5 text-left text-[13.5px] font-semibold text-brass-300 transition-colors hover:text-brass-200"
-                  >
-                    <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <span>Owner Portal</span>
+                    Open Volumes
                   </button>
                 </li>
               </ul>

@@ -36,11 +36,11 @@ export default function WriterTrackingPage({
               <Lock className="h-6 w-6" aria-hidden="true" />
             </div>
             <h1 className="mt-4 font-serif text-2xl font-semibold text-ink-950">
-              Book Chapter Writer Login Required
+              Author Sign In Required
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-ink-600">
-              Sign in with your writer account (<strong>user1</strong> /{' '}
-              <strong>user123</strong>) to track owner approval status and
+              Sign in with your Author credentials (<strong>user1</strong> /{' '}
+              <strong>user123</strong>) to track editorial approval status and
               access your payment page.
             </p>
             <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
@@ -49,7 +49,7 @@ export default function WriterTrackingPage({
                 onClick={() => onOpenLogin('writer')}
                 className="btn btn-primary"
               >
-                Go to Writer Login
+                Go to Author Login
               </button>
               <button
                 type="button"
@@ -98,7 +98,7 @@ export default function WriterTrackingPage({
               Home
             </button>
             <ChevronRight className="h-3.5 w-3.5 text-sand-400" />
-            <span className="text-brass-300">Writer Chapter Tracking</span>
+            <span className="text-brass-300">My Chapter Submissions</span>
           </nav>
 
           <div className="mt-4 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
@@ -108,11 +108,11 @@ export default function WriterTrackingPage({
                 Signed in as {currentUser.id} ({currentUser.displayName})
               </div>
               <h1 className="display-lg mt-3 text-white">
-                Chapter Uploader Tracking &amp; Payment
+                Author Submission Tracking &amp; Payment
               </h1>
               <p className="mt-2 max-w-2xl text-[14.5px] leading-relaxed text-sand-200">
-                Track each uploaded PDF or Word chapter through Website Owner
-                review. Once approved, your payment button unlocks right here.
+                Track each uploaded manuscript through Editorial Board review.
+                Once approved, your payment button unlocks automatically below.
               </p>
             </div>
 
@@ -123,7 +123,7 @@ export default function WriterTrackingPage({
                 className="btn btn-accent h-10 rounded-full px-5 text-xs sm:text-sm"
               >
                 <Upload className="h-4 w-4" aria-hidden="true" />
-                Upload New Chapter
+                Submit New Chapter
               </button>
               <button
                 type="button"
@@ -131,7 +131,7 @@ export default function WriterTrackingPage({
                 className="btn btn-outline-light h-10 rounded-full px-4 text-xs sm:text-sm"
               >
                 <LogOut className="h-4 w-4" aria-hidden="true" />
-                Logout
+                Sign Out
               </button>
             </div>
           </div>
@@ -152,7 +152,7 @@ export default function WriterTrackingPage({
             </div>
             <div className="rounded-xl border border-brass-200 bg-brass-50 p-4 shadow-2xs">
               <span className="block text-[11px] font-bold tracking-wider text-brass-700 uppercase">
-                Awaiting Owner
+                Under Review
               </span>
               <span className="mt-1 block font-serif text-2xl font-bold text-ink-950">
                 {pendingCount}
@@ -205,9 +205,9 @@ export default function WriterTrackingPage({
 
                 const steps = [
                   { label: 'Uploaded', done: true },
-                  { label: 'Sent to Owner', done: true },
+                  { label: 'Editorial Review', done: true },
                   {
-                    label: isRejected ? 'Rejected' : 'Owner Approved',
+                    label: isRejected ? 'Revision Needed' : 'Board Approved',
                     done: isApproved,
                     rejected: isRejected,
                   },
@@ -228,13 +228,13 @@ export default function WriterTrackingPage({
                           {isPending && (
                             <span className="inline-flex items-center gap-1 rounded bg-brass-100 px-2.5 py-0.5 text-xs font-bold text-brass-700">
                               <Clock3 className="h-3.5 w-3.5" />
-                              Sent to Website Owner · Pending Approval
+                              Pending Editorial Review
                             </span>
                           )}
                           {isApproved && !isPaid && (
                             <span className="inline-flex items-center gap-1 rounded bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
                               <CheckCircle2 className="h-3.5 w-3.5" />
-                              Approved by Owner · Payment Unlocked
+                              Approved by Editorial Board · Payment Unlocked
                             </span>
                           )}
                           {isPaid && (
@@ -246,7 +246,7 @@ export default function WriterTrackingPage({
                           {isRejected && (
                             <span className="inline-flex items-center gap-1 rounded bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-rose-800">
                               <XCircle className="h-3.5 w-3.5" />
-                              Rejected by Owner
+                              Revision Required
                             </span>
                           )}
                         </div>
@@ -313,10 +313,9 @@ export default function WriterTrackingPage({
                       {isPending && (
                         <>
                           <p className="text-xs leading-relaxed text-ink-700 sm:text-sm">
-                            Your chapter is currently with the{' '}
-                            <strong>Website Owner (admin)</strong> for
-                            approval. The payment page will unlock here as soon
-                            as it is approved.
+                            Your chapter is under review by the{' '}
+                            <strong>Editorial Board</strong>. The payment page
+                            will unlock here automatically upon approval.
                           </p>
                           <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-sand-300 bg-paper px-3.5 py-2 text-xs font-semibold text-ink-500">
                             <Lock className="h-3.5 w-3.5" />
@@ -328,12 +327,12 @@ export default function WriterTrackingPage({
                       {isApproved && !isPaid && (
                         <>
                           <p className="text-xs leading-relaxed text-emerald-900 sm:text-sm">
-                            <strong>Approved by Website Owner!</strong> Proceed
-                            to the payment page to settle{' '}
+                            <strong>Approved by Editorial Board!</strong> Proceed
+                            to payment to settle{' '}
                             <strong>
                               ₹{item.feeAmount.toLocaleString('en-IN')}
                             </strong>{' '}
-                            and finalize ISBN publishing.
+                            and finalize ISBN registration.
                           </p>
                           <button
                             type="button"
@@ -341,7 +340,7 @@ export default function WriterTrackingPage({
                             className="btn btn-accent shrink-0"
                           >
                             <CreditCard className="h-4 w-4" aria-hidden="true" />
-                            Proceed to Payment Page (₹
+                            Proceed to Payment (₹
                             {item.feeAmount.toLocaleString('en-IN')})
                           </button>
                         </>

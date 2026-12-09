@@ -89,7 +89,7 @@ export default function App() {
 
   const handleOpenLogin = (role = 'writer') => {
     setLoginRole(role);
-    handleNavigate(role === 'owner' ? 'owner-login' : 'writer-login');
+    handleNavigate('login');
   };
 
   const handleLoginSuccess = (account) => {
@@ -104,11 +104,10 @@ export default function App() {
   const handleLogout = () => {
     const prevRole = currentUser?.role;
     setCurrentUser(null);
-    if (activePage === 'owner') {
-      handleNavigate('owner-login');
-    } else if (activePage === 'tracking') {
-      handleNavigate('writer-login');
-    } else if (prevRole === 'owner') {
+    if (activePage === 'owner' || activePage === 'tracking') {
+      setLoginRole(prevRole === 'owner' ? 'owner' : 'writer');
+      handleNavigate('login');
+    } else if (prevRole) {
       handleNavigate('home');
     }
   };
@@ -212,6 +211,11 @@ export default function App() {
       selectedBookForSlots
     : null;
 
+  const isAuthScreen =
+    activePage === 'writer-login' ||
+    activePage === 'owner-login' ||
+    activePage === 'login';
+
   return (
     <div className="min-h-screen bg-canvas text-ink-900">
       <a
@@ -221,18 +225,19 @@ export default function App() {
         Skip to content
       </a>
 
-      <Navbar
-        activePage={activePage}
-        currentUser={currentUser}
-        onNavigate={handleNavigate}
-        onOpenLogin={handleOpenLogin}
-        onLogout={handleLogout}
-        pendingCount={pendingCount}
-        readyToPayCount={readyToPayCount}
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        onOpenUpload={() => handleOpenUpload()}
-      />
+      {!isAuthScreen && (
+        <Navbar
+          activePage={activePage}
+          currentUser={currentUser}
+          onNavigate={handleNavigate}
+          onLogout={handleLogout}
+          pendingCount={pendingCount}
+          readyToPayCount={readyToPayCount}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          onOpenUpload={() => handleOpenUpload()}
+        />
+      )}
 
       <main id="main-content">
         {activePage === 'home' && (
@@ -324,21 +329,13 @@ export default function App() {
         )}
       </main>
 
-      <Footer
-        onNavigate={handleNavigate}
-        onOpenUpload={() => handleOpenUpload()}
-        onOpenWriterPortal={() =>
-          currentUser?.role === 'writer'
-            ? handleNavigate('tracking')
-            : handleOpenLogin('writer')
-        }
-        onOpenOwnerPortal={() =>
-          currentUser?.role === 'owner'
-            ? handleNavigate('owner')
-            : handleOpenLogin('owner')
-        }
-        onOpenPoster={() => setIsPosterOpen(true)}
-      />
+      {!isAuthScreen && (
+        <Footer
+          onNavigate={handleNavigate}
+          onOpenUpload={() => handleOpenUpload()}
+          onOpenPoster={() => setIsPosterOpen(true)}
+        />
+      )}
 
       <BookSlotsModal
         book={activeBookForSlots}

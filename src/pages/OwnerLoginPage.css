@@ -1,5 +1,10 @@
-.rn-owner-login-page {
-  background-color: var(--color-canvas);
+.rn-owner-auth-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 85% 10%, rgba(217, 119, 6, 0.07), transparent 36%),
+    radial-gradient(circle at 12% 90%, rgba(15, 23, 42, 0.06), transparent 40%),
+    #fafafa;
 }
 
 .rn-owner-login-card {

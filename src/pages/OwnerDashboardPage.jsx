@@ -37,11 +37,11 @@ export default function OwnerDashboardPage({
               <Lock className="h-6 w-6" aria-hidden="true" />
             </div>
             <h1 className="mt-4 font-serif text-2xl font-semibold text-ink-950">
-              Website Owner Login Required
+              Editorial Board Sign In Required
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-ink-600">
-              Sign in with Website Owner credentials (<strong>admin</strong> /{' '}
-              <strong>admin123</strong>) to review and approve uploaded book
+              Sign in with Editorial Board credentials (<strong>admin</strong> /{' '}
+              <strong>admin123</strong>) to review and approve submitted book
               chapters.
             </p>
             <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
@@ -50,7 +50,7 @@ export default function OwnerDashboardPage({
                 onClick={() => onOpenLogin('owner')}
                 className="btn btn-primary"
               >
-                Go to Owner Login
+                Go to Editorial Login
               </button>
               <button
                 type="button"
@@ -103,7 +103,7 @@ export default function OwnerDashboardPage({
               Home
             </button>
             <ChevronRight className="h-3.5 w-3.5 text-sand-400" />
-            <span className="text-brass-300">Website Owner Dashboard</span>
+            <span className="text-brass-300">Editorial Approval Desk</span>
           </nav>
 
           <div className="mt-4 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
@@ -113,12 +113,12 @@ export default function OwnerDashboardPage({
                 Signed in as {currentUser.id} ({currentUser.displayName})
               </div>
               <h1 className="display-lg mt-3 text-white">
-                Owner Approval &amp; Settlement Desk
+                Editorial Approval &amp; Settlement Desk
               </h1>
               <p className="mt-2 max-w-2xl text-[14.5px] leading-relaxed text-sand-200">
-                Approving a submitted chapter immediately reserves its book slot
-                and unlocks the payment page inside the writer’s tracking
-                section.
+                Approving a submitted chapter reserves its slot in the edited
+                volume and unlocks the payment page inside the author’s
+                submission portal.
               </p>
             </div>
 
@@ -128,7 +128,7 @@ export default function OwnerDashboardPage({
               className="btn btn-outline-light h-10 self-start rounded-full px-5 text-xs sm:text-sm lg:self-auto"
             >
               <LogOut className="h-4 w-4" aria-hidden="true" />
-              Logout ({currentUser.id})
+              Sign Out
             </button>
           </div>
         </div>
@@ -212,7 +212,7 @@ export default function OwnerDashboardPage({
                           Slot {String(item.slotNumber).padStart(2, '0')}
                         </span>
                         <span className="rounded bg-sand-50 px-2 py-0.5 text-xs font-medium text-ink-600">
-                          Uploader: {item.submittedBy}
+                          Account: {item.submittedBy}
                         </span>
 
                         {isPending && (
@@ -225,7 +225,7 @@ export default function OwnerDashboardPage({
                             <CheckCircle2 className="h-3.5 w-3.5" />
                             {isPaid
                               ? `Paid (${item.paymentTxnId})`
-                              : 'Approved · Payment Unlocked for Writer'}
+                              : 'Approved · Payment Unlocked for Author'}
                           </span>
                         )}
                         {item.status === 'Rejected' && (
@@ -308,7 +308,7 @@ export default function OwnerDashboardPage({
                             <CreditCard className="h-4 w-4 text-brass-300" />
                             {isPaid
                               ? 'View Paid Receipt'
-                              : 'Preview Writer Payment Page'}
+                              : 'Preview Author Payment Page'}
                           </button>
                         )}
                       </div>

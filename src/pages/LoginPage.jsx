@@ -1,8 +1,8 @@
 import {
   AlertCircle,
+  ArrowLeft,
   ArrowRight,
   BookOpenCheck,
-  ChevronRight,
   Eye,
   EyeOff,
   KeyRound,
@@ -49,58 +49,58 @@ export default function LoginPage({
     }
 
     setErrorMsg(
-      `Invalid credentials for ${activeAccount.displayName}. Expected Login ID: "${activeAccount.id}" and Password: "${activeAccount.password}".`
+      `Invalid credentials for ${activeAccount.displayName}. Use Login ID "${activeAccount.id}" and Password "${activeAccount.password}".`
     );
   };
 
-  const handleDummyLogin = (account) => {
-    setErrorMsg('');
-    onLoginSuccess(account);
-  };
-
   return (
-    <div className="rn-login-page">
-      <div className="page-header-banner">
-        <div className="shell">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-[12px] font-medium text-sand-300"
+    <div className="rn-login-shell">
+      <header className="border-b border-sand-200 bg-paper/95 backdrop-blur-md">
+        <div className="shell flex h-[68px] items-center justify-between gap-4 sm:h-[76px]">
+          <button
+            type="button"
+            onClick={() => onNavigate('home')}
+            className="flex items-center rounded-lg py-1 transition-opacity hover:opacity-85"
+            aria-label="Readers Nest Publication — Return to Home"
           >
-            <button
-              type="button"
-              onClick={() => onNavigate('home')}
-              className="transition-colors hover:text-white"
-            >
-              Home
-            </button>
-            <ChevronRight className="h-3.5 w-3.5 text-sand-400" aria-hidden="true" />
-            <span className="text-brass-300">Portal Login</span>
-          </nav>
+            <img
+              src="/Readers_Nest_logo.png"
+              alt="Readers Nest Publication"
+              className="h-11 w-auto object-contain sm:h-14"
+            />
+          </button>
 
-          <div className="mt-4 max-w-2xl">
-            <h1 className="display-lg text-white">
-              Author &amp; Website Owner Portal Login
+          <button
+            type="button"
+            onClick={() => onNavigate('home')}
+            className="btn btn-secondary btn-sm gap-1.5 rounded-full"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Back to Website</span>
+          </button>
+        </div>
+      </header>
+
+      <div className="shell flex flex-1 items-center py-8 sm:py-12">
+        <div className="mx-auto w-full max-w-5xl">
+          <div className="mb-6 text-center">
+            <h1 className="display-md text-ink-950">
+              Author &amp; Editorial Portal Sign In
             </h1>
-            <p className="mt-3 text-[15px] leading-relaxed text-sand-200">
-              Sign in as a Book Chapter Uploader to track approvals and complete
-              payment, or sign in as the Website Owner to approve submitted
-              chapters.
+            <p className="mx-auto mt-1.5 max-w-lg text-sm text-ink-600">
+              Sign in as an Author to track chapter approvals and payments, or
+              as the Editorial Board to review manuscripts.
             </p>
           </div>
-        </div>
-      </div>
 
-      <section className="py-10 sm:py-16">
-        <div className="shell">
-          <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-12 lg:items-start">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
             {/* Left: Main Login Form */}
-            <div className="rn-login-card p-6 sm:p-8 lg:col-span-7">
+            <div className="rn-login-card p-5 sm:p-8 lg:col-span-7">
               <span className="eyebrow">Portal Access</span>
-              <h2 className="mt-2 font-serif text-2xl font-semibold text-ink-950">
-                Choose your account role
+              <h2 className="mt-2 font-serif text-xl font-semibold text-ink-950 sm:text-2xl">
+                Select your account role
               </h2>
 
-              {/* Two Role Tabs */}
               <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <button
                   type="button"
@@ -119,7 +119,7 @@ export default function LoginPage({
                   />
                   <div>
                     <span className="block text-[13px] font-bold">
-                      Book Chapter Uploader
+                      Author / Contributor
                     </span>
                     <span
                       className={`block text-[11.5px] ${
@@ -128,7 +128,7 @@ export default function LoginPage({
                           : 'text-ink-500'
                       }`}
                     >
-                      Writer · Tracking &amp; Payment
+                      Chapter Tracking &amp; Payment
                     </span>
                   </div>
                 </button>
@@ -150,7 +150,7 @@ export default function LoginPage({
                   />
                   <div>
                     <span className="block text-[13px] font-bold">
-                      Website Owner (Admin)
+                      Editorial Board
                     </span>
                     <span
                       className={`block text-[11.5px] ${
@@ -186,7 +186,7 @@ export default function LoginPage({
                           ? 'Enter admin'
                           : 'Enter user1'
                       }
-                      className="field pl-10"
+                      className="field h-11 pl-10"
                     />
                   </div>
                 </div>
@@ -211,7 +211,7 @@ export default function LoginPage({
                           ? 'Enter admin123'
                           : 'Enter user123'
                       }
-                      className="field pr-10 pl-10"
+                      className="field h-11 pr-10 pl-10"
                     />
                     <button
                       type="button"
@@ -240,108 +240,101 @@ export default function LoginPage({
                   </div>
                 )}
 
-                <button
-                  type="submit"
-                  className="btn btn-primary btn-lg w-full"
-                >
+                <button type="submit" className="btn btn-primary btn-lg w-full">
                   Sign In to {activeAccount.displayName}
                   <ArrowRight className="h-4 w-4 text-brass-300" />
                 </button>
               </form>
             </div>
 
-            {/* Right: Instant Dummy Login Options */}
-            <div className="space-y-4 lg:col-span-5">
-              <div className="rn-login-card p-6">
-                <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-brass-700 uppercase">
-                  <KeyRound className="h-4 w-4" aria-hidden="true" />
-                  Quick Dummy Login Access
-                </div>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-ink-600">
-                  Use these test credentials or click directly to preview the
-                  upload, owner approval, and payment workflow.
-                </p>
+            {/* Right: Instant Demo Credentials */}
+            <div className="rn-login-card p-5 sm:p-6 lg:col-span-5">
+              <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-brass-700 uppercase">
+                <KeyRound className="h-4 w-4" aria-hidden="true" />
+                Demo Account Credentials
+              </div>
 
-                {/* Book Writer Card */}
-                <div className="rn-demo-cred-box mt-4 p-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[13px] font-bold text-ink-950">
-                      <BookOpenCheck className="h-4 w-4 text-brass-700" />
-                      Book Chapter Writer
-                    </span>
-                    <span className="rounded bg-emerald-100 px-2 py-0.5 text-[10.5px] font-bold text-emerald-800">
-                      Uploader
-                    </span>
-                  </div>
-                  <div className="mt-2.5 grid grid-cols-2 gap-2 text-xs">
-                    <div className="rounded-lg border border-sand-200 bg-paper px-2.5 py-1.5">
-                      <span className="block text-[10px] text-ink-500 uppercase">
-                        Login ID
-                      </span>
-                      <span className="font-mono font-bold text-ink-950">
-                        {DEMO_ACCOUNTS.writer.id}
-                      </span>
-                    </div>
-                    <div className="rounded-lg border border-sand-200 bg-paper px-2.5 py-1.5">
-                      <span className="block text-[10px] text-ink-500 uppercase">
-                        Password
-                      </span>
-                      <span className="font-mono font-bold text-ink-950">
-                        {DEMO_ACCOUNTS.writer.password}
-                      </span>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => handleDummyLogin(DEMO_ACCOUNTS.writer)}
-                    className="btn btn-accent mt-3 h-10 w-full text-[12.5px]"
-                  >
-                    Quick Login as Writer (user1)
-                  </button>
+              <div className="rn-demo-cred-box mt-4 p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-[13px] font-bold text-ink-950">
+                    <BookOpenCheck className="h-4 w-4 text-brass-700" />
+                    Author / Contributor
+                  </span>
+                  <span className="rounded bg-emerald-100 px-2 py-0.5 text-[10.5px] font-bold text-emerald-800">
+                    Submissions
+                  </span>
                 </div>
+                <div className="mt-2.5 grid grid-cols-2 gap-2 text-xs">
+                  <div className="rounded-lg border border-sand-200 bg-paper px-2.5 py-1.5">
+                    <span className="block text-[10px] text-ink-500 uppercase">
+                      Login ID
+                    </span>
+                    <span className="font-mono font-bold text-ink-950">
+                      {DEMO_ACCOUNTS.writer.id}
+                    </span>
+                  </div>
+                  <div className="rounded-lg border border-sand-200 bg-paper px-2.5 py-1.5">
+                    <span className="block text-[10px] text-ink-500 uppercase">
+                      Password
+                    </span>
+                    <span className="font-mono font-bold text-ink-950">
+                      {DEMO_ACCOUNTS.writer.password}
+                    </span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onLoginSuccess(DEMO_ACCOUNTS.writer)}
+                  className="btn btn-accent mt-3 h-10 w-full text-[12.5px]"
+                >
+                  Sign In as Author ({DEMO_ACCOUNTS.writer.id})
+                </button>
+              </div>
 
-                {/* Website Owner Card */}
-                <div className="rn-demo-cred-box mt-4 p-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[13px] font-bold text-ink-950">
-                      <ShieldCheck className="h-4 w-4 text-ink-900" />
-                      Website Owner (Admin)
-                    </span>
-                    <span className="rounded bg-brass-100 px-2 py-0.5 text-[10.5px] font-bold text-brass-700">
-                      Approval Desk
-                    </span>
-                  </div>
-                  <div className="mt-2.5 grid grid-cols-2 gap-2 text-xs">
-                    <div className="rounded-lg border border-sand-200 bg-paper px-2.5 py-1.5">
-                      <span className="block text-[10px] text-ink-500 uppercase">
-                        Login ID
-                      </span>
-                      <span className="font-mono font-bold text-ink-950">
-                        {DEMO_ACCOUNTS.owner.id}
-                      </span>
-                    </div>
-                    <div className="rounded-lg border border-sand-200 bg-paper px-2.5 py-1.5">
-                      <span className="block text-[10px] text-ink-500 uppercase">
-                        Password
-                      </span>
-                      <span className="font-mono font-bold text-ink-950">
-                        {DEMO_ACCOUNTS.owner.password}
-                      </span>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => handleDummyLogin(DEMO_ACCOUNTS.owner)}
-                    className="btn btn-primary mt-3 h-10 w-full text-[12.5px]"
-                  >
-                    Quick Login as Website Owner (admin)
-                  </button>
+              <div className="rn-demo-cred-box mt-4 p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-[13px] font-bold text-ink-950">
+                    <ShieldCheck className="h-4 w-4 text-ink-900" />
+                    Editorial Board
+                  </span>
+                  <span className="rounded bg-brass-100 px-2 py-0.5 text-[10.5px] font-bold text-brass-700">
+                    Approval Desk
+                  </span>
                 </div>
+                <div className="mt-2.5 grid grid-cols-2 gap-2 text-xs">
+                  <div className="rounded-lg border border-sand-200 bg-paper px-2.5 py-1.5">
+                    <span className="block text-[10px] text-ink-500 uppercase">
+                      Login ID
+                    </span>
+                    <span className="font-mono font-bold text-ink-950">
+                      {DEMO_ACCOUNTS.owner.id}
+                    </span>
+                  </div>
+                  <div className="rounded-lg border border-sand-200 bg-paper px-2.5 py-1.5">
+                    <span className="block text-[10px] text-ink-500 uppercase">
+                      Password
+                    </span>
+                    <span className="font-mono font-bold text-ink-950">
+                      {DEMO_ACCOUNTS.owner.password}
+                    </span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onLoginSuccess(DEMO_ACCOUNTS.owner)}
+                  className="btn btn-primary mt-3 h-10 w-full text-[12.5px]"
+                >
+                  Sign In as Editorial Admin ({DEMO_ACCOUNTS.owner.id})
+                </button>
               </div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+
+      <footer className="border-t border-sand-200 bg-paper py-4 text-center text-xs text-ink-500">
+        © 2026 Readers Nest Publication
+      </footer>
     </div>
   );
 }
