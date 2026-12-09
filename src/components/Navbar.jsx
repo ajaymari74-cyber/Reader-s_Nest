@@ -1,6 +1,8 @@
 import {
   ArrowRight,
   ArrowUpRight,
+  BookOpenCheck,
+  LogOut,
   Mail,
   Menu,
   Phone,
@@ -21,12 +23,15 @@ const NAV_LINKS = [
 
 export default function Navbar({
   activePage,
+  currentUser,
   onNavigate,
+  onOpenLogin,
+  onLogout,
   pendingCount,
+  readyToPayCount,
   searchQuery,
   onSearchChange,
   onOpenUpload,
-  onOpenAdmin,
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -83,10 +88,16 @@ export default function Navbar({
     onOpenUpload?.();
   };
 
-  const handleOpenAdmin = () => {
+  const handlePortalAction = () => {
     setMobileMenuOpen(false);
     setSearchOpen(false);
-    onOpenAdmin?.();
+    if (currentUser?.role === 'owner') {
+      onNavigate('owner');
+    } else if (currentUser?.role === 'writer') {
+      onNavigate('tracking');
+    } else {
+      onOpenLogin('writer');
+    }
   };
 
   const topBarHidden = scrolled || mobileMenuOpen;
@@ -136,11 +147,11 @@ export default function Navbar({
       <div
         className={`rn-navbar-surface border-b transition-all duration-300 ${
           scrolled
-            ? 'border-sand-200 shadow-[0_14px_34px_-24px_rgba(11,19,36,0.38)]'
+            ? 'border-sand-200 shadow-[0_14px_34px_-24px_rgba(17,34,68,0.35)]'
             : 'border-sand-200/80'
         }`}
       >
-        <div className="shell flex h-[74px] items-center justify-between gap-3 sm:h-[84px]">
+        <div className="shell flex h-[66px] items-center justify-between gap-2 sm:h-[82px] sm:gap-3">
           {/* Left: Logo Only (High Clarity) */}
           <a
             href="#/"
@@ -151,7 +162,7 @@ export default function Navbar({
             <img
               src="/Readers_Nest_logo.png"
               alt="Readers Nest Publication"
-              className="h-14 w-auto object-contain sm:h-16"
+              className="h-11 w-auto object-contain sm:h-15"
             />
           </a>
 
@@ -168,7 +179,7 @@ export default function Navbar({
                   href={link.href}
                   onClick={(event) => handleNavClick(event, link.page)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`rounded-full px-4 py-1.5 text-[13px] font-semibold transition-all duration-200 ${
+                  className={`rounded-full px-3 py-1.5 text-[12.5px] font-semibold transition-all duration-200 xl:px-4 xl:text-[13px] ${
                     isActive
                       ? 'rn-navbar-link--active ring-1 ring-sand-200/90'
                       : 'text-ink-600 hover:text-ink-950'
@@ -181,7 +192,7 @@ export default function Navbar({
           </nav>
 
           {/* Right: Action Cluster */}
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => {
@@ -190,7 +201,7 @@ export default function Navbar({
               }}
               aria-label={searchOpen ? 'Close volume search' : 'Search volumes'}
               aria-expanded={searchOpen}
-              className={`relative hidden h-10 w-10 items-center justify-center rounded-full border transition-colors sm:inline-flex ${
+              className={`relative hidden h-9 w-9 items-center justify-center rounded-full border transition-colors sm:inline-flex sm:h-10 sm:w-10 ${
                 searchOpen || searchQuery
                   ? 'border-ink-900 bg-sand-50 text-ink-950'
                   : 'border-sand-300 bg-paper text-ink-700 hover:border-ink-800 hover:text-ink-950'
@@ -206,35 +217,129 @@ export default function Navbar({
               )}
             </button>
 
-            <button
-              type="button"
-              onClick={handleOpenAdmin}
-              aria-label={`Open editorial portal${
-                pendingCount > 0 ? `, ${pendingCount} pending` : ''
-              }`}
-              className="relative hidden h-10 items-center gap-2 rounded-full border border-sand-300 bg-paper px-3.5 text-[12.5px] font-semibold text-ink-900 transition-colors hover:border-ink-800 hover:bg-sand-50 sm:inline-flex"
-            >
-              <ShieldCheck
-                className="h-4 w-4 text-brass-700"
-                aria-hidden="true"
-              />
-              <span className="hidden md:inline">Editorial Portal</span>
-              {pendingCount > 0 && (
-                <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-brass-600 px-1.5 text-[11px] font-bold text-white">
-                  {pendingCount}
-                </span>
-              )}
-            </button>
+            {/* Role-Aware Portal / Specific Login Options */}
+            {currentUser ? (
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={handlePortalAction}
+                  className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-2.5 text-[11.5px] font-semibold transition-colors sm:h-10 sm:gap-2 sm:px-3.5 sm:text-[12.5px] ${
+                    activePage === 'tracking' || activePage === 'owner'
+                      ? 'border-ink-900 bg-sand-50 text-ink-950'
+                      : 'border-sand-300 bg-paper text-ink-900 hover:border-ink-800 hover:bg-sand-50'
+                  }`}
+                >
+                  {currentUser.role === 'owner' ? (
+                    <>
+                      <ShieldCheck
+                        className="h-3.5 w-3.5 text-brass-700 sm:h-4 sm:w-4"
+                        aria-hidden="true"
+                      />
+                      <span className="hidden xl:inline">
+                        Owner Desk ({currentUser.id})
+                      </span>
+                      <span className="xl:hidden">Owner</span>
+                      {pendingCount > 0 && (
+                        <span className="inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-brass-600 px-1 text-[10px] font-bold text-white sm:h-5 sm:min-w-[20px] sm:px-1.5 sm:text-[11px]">
+                          {pendingCount}
+                        </span>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      <BookOpenCheck
+                        className="h-3.5 w-3.5 text-brass-700 sm:h-4 sm:w-4"
+                        aria-hidden="true"
+                      />
+                      <span className="hidden xl:inline">
+                        My Tracking ({currentUser.id})
+                      </span>
+                      <span className="xl:hidden">Tracking</span>
+                      {readyToPayCount > 0 && (
+                        <span className="inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-emerald-600 px-1 text-[10px] font-bold text-white sm:h-5 sm:min-w-[20px] sm:px-1.5 sm:text-[11px]">
+                          {readyToPayCount}
+                        </span>
+                      )}
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={onLogout}
+                  aria-label="Logout"
+                  title="Logout"
+                  className="hidden h-10 w-10 items-center justify-center rounded-full border border-sand-300 bg-paper text-ink-600 transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 sm:inline-flex"
+                >
+                  <LogOut className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            ) : (
+              <>
+                {/* Mobile Login Shortcut (< sm) */}
+                <button
+                  type="button"
+                  onClick={() => onNavigate('login')}
+                  className={`inline-flex h-9 items-center gap-1 rounded-full border px-2.5 text-[11.5px] font-semibold transition-colors sm:hidden ${
+                    activePage === 'login' ||
+                    activePage === 'writer-login' ||
+                    activePage === 'owner-login'
+                      ? 'border-ink-900 bg-sand-50 text-ink-950'
+                      : 'border-sand-300 bg-paper text-ink-900'
+                  }`}
+                >
+                  <BookOpenCheck className="h-3.5 w-3.5 text-brass-700" />
+                  <span>Login</span>
+                </button>
+
+                {/* Tablet & Desktop Separate Login Pills (sm+) */}
+                <div className="hidden items-center gap-1.5 sm:inline-flex">
+                  <button
+                    type="button"
+                    onClick={() => onOpenLogin('writer')}
+                    className={`inline-flex h-10 items-center gap-1.5 rounded-full border px-3 text-[12px] font-semibold transition-colors ${
+                      activePage === 'writer-login'
+                        ? 'border-ink-900 bg-sand-50 text-ink-950'
+                        : 'border-sand-300 bg-paper text-ink-800 hover:border-ink-800 hover:bg-sand-50'
+                    }`}
+                  >
+                    <BookOpenCheck
+                      className="h-3.5 w-3.5 text-brass-700"
+                      aria-hidden="true"
+                    />
+                    <span className="hidden xl:inline">Writer Login</span>
+                    <span className="xl:hidden">Writer</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => onOpenLogin('owner')}
+                    className={`inline-flex h-10 items-center gap-1.5 rounded-full border px-3 text-[12px] font-semibold transition-colors ${
+                      activePage === 'owner-login'
+                        ? 'border-ink-900 bg-sand-50 text-ink-950'
+                        : 'border-sand-300 bg-paper text-ink-800 hover:border-ink-800 hover:bg-sand-50'
+                    }`}
+                  >
+                    <ShieldCheck
+                      className="h-3.5 w-3.5 text-brass-700"
+                      aria-hidden="true"
+                    />
+                    <span className="hidden xl:inline">Owner Login</span>
+                    <span className="xl:hidden">Owner</span>
+                  </button>
+                </div>
+              </>
+            )}
 
             <button
               type="button"
               onClick={handleOpenUpload}
-              className="btn btn-primary h-10 gap-1.5 rounded-full px-4 text-[12.5px] sm:px-5 sm:text-[13px]"
+              className="btn btn-primary h-9 gap-1.5 rounded-full px-3 text-[11.5px] sm:h-10 sm:px-4 sm:text-[12.5px] xl:px-5 xl:text-[13px]"
               aria-label="Submit a book chapter"
             >
-              <Upload className="h-4 w-4 text-brass-300" aria-hidden="true" />
-              <span className="hidden sm:inline">Submit Chapter</span>
-              <span className="sm:hidden">Submit</span>
+              <Upload className="h-3.5 w-3.5 text-brass-300 sm:h-4 sm:w-4" aria-hidden="true" />
+              <span className="hidden xl:inline">Submit Chapter</span>
+              <span className="xl:hidden">Submit</span>
             </button>
 
             <button
@@ -250,12 +355,12 @@ export default function Navbar({
               }
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-sand-300 bg-paper text-ink-800 transition-colors hover:border-ink-800 lg:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-sand-300 bg-paper text-ink-800 transition-colors hover:border-ink-800 sm:h-10 sm:w-10 lg:hidden"
             >
               {mobileMenuOpen ? (
-                <X className="h-5 w-5" aria-hidden="true" />
+                <X className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
               ) : (
-                <Menu className="h-5 w-5" aria-hidden="true" />
+                <Menu className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
               )}
             </button>
           </div>
@@ -378,24 +483,63 @@ export default function Navbar({
                 <Upload className="h-4 w-4 text-brass-300" aria-hidden="true" />
                 Submit a Chapter
               </button>
-              <button
-                type="button"
-                onClick={handleOpenAdmin}
-                className="flex h-11 items-center justify-between gap-2 rounded-full border border-sand-300 bg-sand-50 px-4 text-[13px] font-semibold text-ink-950 transition-colors hover:border-ink-800"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <ShieldCheck
-                    className="h-4 w-4 text-brass-700"
-                    aria-hidden="true"
-                  />
-                  Editorial Portal
-                </span>
-                {pendingCount > 0 && (
-                  <span className="rounded-full bg-brass-600 px-2 py-0.5 text-[11px] font-bold text-white">
-                    {pendingCount} pending
-                  </span>
-                )}
-              </button>
+
+              {currentUser ? (
+                <div className="grid grid-cols-[1fr_auto] gap-2">
+                  <button
+                    type="button"
+                    onClick={handlePortalAction}
+                    className="flex h-11 items-center justify-between gap-2 rounded-full border border-sand-300 bg-sand-50 px-4 text-[13px] font-semibold text-ink-950"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      {currentUser.role === 'owner' ? (
+                        <ShieldCheck className="h-4 w-4 text-brass-700" />
+                      ) : (
+                        <BookOpenCheck className="h-4 w-4 text-brass-700" />
+                      )}
+                      {currentUser.role === 'owner'
+                        ? `Owner Desk (${currentUser.id})`
+                        : `My Tracking (${currentUser.id})`}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onLogout();
+                    }}
+                    aria-label="Logout"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-rose-200 bg-rose-50 text-rose-700"
+                  >
+                    <LogOut className="h-4 w-4" />
+                  </button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onOpenLogin('writer');
+                    }}
+                    className="flex h-11 items-center justify-center gap-1.5 rounded-full border border-sand-300 bg-sand-50 px-3 text-[12.5px] font-semibold text-ink-950"
+                  >
+                    <BookOpenCheck className="h-4 w-4 text-brass-700" />
+                    Writer Login
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onOpenLogin('owner');
+                    }}
+                    className="flex h-11 items-center justify-center gap-1.5 rounded-full border border-sand-300 bg-sand-50 px-3 text-[12.5px] font-semibold text-ink-950"
+                  >
+                    <ShieldCheck className="h-4 w-4 text-brass-700" />
+                    Owner Login
+                  </button>
+                </div>
+              )}
             </div>
 
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-sand-200 pt-4 text-[12px] font-medium text-ink-600">

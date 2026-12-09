@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import BookSlotsModal from './components/BookSlotsModal';
 import ChapterUploadModal from './components/ChapterUploadModal';
-import DemoAdminModal from './components/DemoAdminModal';
 import Footer from './components/Footer';
 import Navbar from './components/Navbar';
 import PosterLightboxModal from './components/PosterLightboxModal';
@@ -9,7 +8,12 @@ import { INITIAL_BOOKS, INITIAL_SUBMISSIONS } from './data/booksData';
 import AboutPage from './pages/AboutPage';
 import GuidelinesPage from './pages/GuidelinesPage';
 import HomePage from './pages/HomePage';
+import LoginPage from './pages/LoginPage';
+import OwnerDashboardPage from './pages/OwnerDashboardPage';
+import OwnerLoginPage from './pages/OwnerLoginPage';
 import VolumesPage from './pages/VolumesPage';
+import WriterLoginPage from './pages/WriterLoginPage';
+import WriterTrackingPage from './pages/WriterTrackingPage';
 
 const HASH_TO_PAGE = {
   '': 'home',
@@ -21,6 +25,11 @@ const HASH_TO_PAGE = {
   '#guidelines': 'guidelines',
   '#/about': 'about',
   '#about': 'about',
+  '#/login': 'login',
+  '#/writer-login': 'writer-login',
+  '#/owner-login': 'owner-login',
+  '#/tracking': 'tracking',
+  '#/owner': 'owner',
 };
 
 const PAGE_TO_HASH = {
@@ -28,6 +37,11 @@ const PAGE_TO_HASH = {
   volumes: '#/volumes',
   guidelines: '#/guidelines',
   about: '#/about',
+  login: '#/login',
+  'writer-login': '#/writer-login',
+  'owner-login': '#/owner-login',
+  tracking: '#/tracking',
+  owner: '#/owner',
 };
 
 function getInitialPage() {
@@ -37,6 +51,9 @@ function getInitialPage() {
 
 export default function App() {
   const [activePage, setActivePage] = useState(getInitialPage);
+  const [loginRole, setLoginRole] = useState('writer');
+  const [currentUser, setCurrentUser] = useState(null);
+
   const [books, setBooks] = useState(INITIAL_BOOKS);
   const [submissions, setSubmissions] = useState(INITIAL_SUBMISSIONS);
   const [searchQuery, setSearchQuery] = useState('');
@@ -48,7 +65,6 @@ export default function App() {
     slotNumber: null,
   });
   const [isPosterOpen, setIsPosterOpen] = useState(false);
-  const [isAdminOpen, setIsAdminOpen] = useState(false);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -71,8 +87,41 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenLogin = (role = 'writer') => {
+    setLoginRole(role);
+    handleNavigate(role === 'owner' ? 'owner-login' : 'writer-login');
+  };
+
+  const handleLoginSuccess = (account) => {
+    setCurrentUser(account);
+    if (account.role === 'owner') {
+      handleNavigate('owner');
+    } else {
+      handleNavigate('tracking');
+    }
+  };
+
+  const handleLogout = () => {
+    const prevRole = currentUser?.role;
+    setCurrentUser(null);
+    if (activePage === 'owner') {
+      handleNavigate('owner-login');
+    } else if (activePage === 'tracking') {
+      handleNavigate('writer-login');
+    } else if (prevRole === 'owner') {
+      handleNavigate('home');
+    }
+  };
+
   const pendingCount = submissions.filter(
     (item) => item.status === 'Pending Review'
+  ).length;
+
+  const readyToPayCount = submissions.filter(
+    (item) =>
+      (item.submittedBy === currentUser?.id || item.submittedBy === 'user1') &&
+      item.status === 'Approved' &&
+      !item.isPaid
   ).length;
 
   const openSlots = books.reduce(
@@ -93,9 +142,12 @@ export default function App() {
     const nextNumber = 104 + submissions.length - INITIAL_SUBMISSIONS.length;
     const newSubmission = {
       id: `RNP-2026-${nextNumber}`,
+      submittedBy: currentUser?.role === 'writer' ? currentUser.id : 'user1',
       ...formPayload,
       submittedAt: 'Just now',
       status: 'Pending Review',
+      isPaid: false,
+      paymentTxnId: null,
     };
 
     setSubmissions((previous) => [newSubmission, ...previous]);
@@ -145,6 +197,16 @@ export default function App() {
     );
   };
 
+  const handleCompletePayment = (submissionId, txnId) => {
+    setSubmissions((previous) =>
+      previous.map((submission) =>
+        submission.id === submissionId
+          ? { ...submission, isPaid: true, paymentTxnId: txnId }
+          : submission
+      )
+    );
+  };
+
   const activeBookForSlots = selectedBookForSlots
     ? books.find((book) => book.id === selectedBookForSlots.id) ||
       selectedBookForSlots
@@ -161,12 +223,15 @@ export default function App() {
 
       <Navbar
         activePage={activePage}
+        currentUser={currentUser}
         onNavigate={handleNavigate}
+        onOpenLogin={handleOpenLogin}
+        onLogout={handleLogout}
         pendingCount={pendingCount}
+        readyToPayCount={readyToPayCount}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         onOpenUpload={() => handleOpenUpload()}
-        onOpenAdmin={() => setIsAdminOpen(true)}
       />
 
       <main id="main-content">
@@ -209,12 +274,69 @@ export default function App() {
             onOpenPoster={() => setIsPosterOpen(true)}
           />
         )}
+
+        {activePage === 'writer-login' && (
+          <WriterLoginPage
+            onLoginSuccess={handleLoginSuccess}
+            onNavigate={handleNavigate}
+          />
+        )}
+
+        {activePage === 'owner-login' && (
+          <OwnerLoginPage
+            onLoginSuccess={handleLoginSuccess}
+            onNavigate={handleNavigate}
+          />
+        )}
+
+        {activePage === 'login' && (
+          <LoginPage
+            key={loginRole}
+            initialRole={loginRole}
+            onLoginSuccess={handleLoginSuccess}
+            onNavigate={handleNavigate}
+          />
+        )}
+
+        {activePage === 'tracking' && (
+          <WriterTrackingPage
+            currentUser={currentUser}
+            submissions={submissions}
+            onNavigate={handleNavigate}
+            onOpenLogin={handleOpenLogin}
+            onLogout={handleLogout}
+            onOpenUpload={handleOpenUpload}
+            onCompletePayment={handleCompletePayment}
+          />
+        )}
+
+        {activePage === 'owner' && (
+          <OwnerDashboardPage
+            currentUser={currentUser}
+            submissions={submissions}
+            onNavigate={handleNavigate}
+            onOpenLogin={handleOpenLogin}
+            onLogout={handleLogout}
+            onApprove={handleApproveSubmission}
+            onReject={handleRejectSubmission}
+            onCompletePayment={handleCompletePayment}
+          />
+        )}
       </main>
 
       <Footer
         onNavigate={handleNavigate}
         onOpenUpload={() => handleOpenUpload()}
-        onOpenAdmin={() => setIsAdminOpen(true)}
+        onOpenWriterPortal={() =>
+          currentUser?.role === 'writer'
+            ? handleNavigate('tracking')
+            : handleOpenLogin('writer')
+        }
+        onOpenOwnerPortal={() =>
+          currentUser?.role === 'owner'
+            ? handleNavigate('owner')
+            : handleOpenLogin('owner')
+        }
         onOpenPoster={() => setIsPosterOpen(true)}
       />
 
@@ -234,6 +356,7 @@ export default function App() {
             uploadModalConfig.slotNumber || 'auto'
           }`}
           books={books}
+          currentUser={currentUser}
           initialBookId={uploadModalConfig.bookId}
           initialSlotNumber={uploadModalConfig.slotNumber}
           onClose={() =>
@@ -244,20 +367,24 @@ export default function App() {
             })
           }
           onSubmitChapter={handleSubmitChapter}
+          onOpenTracking={() => {
+            setSelectedBookForSlots(null);
+            if (currentUser?.role === 'writer') {
+              handleNavigate('tracking');
+            } else {
+              handleOpenLogin('writer');
+            }
+          }}
           onOpenAdminPreview={() => {
             setSelectedBookForSlots(null);
-            setIsAdminOpen(true);
+            if (currentUser?.role === 'owner') {
+              handleNavigate('owner');
+            } else {
+              handleOpenLogin('owner');
+            }
           }}
         />
       )}
-
-      <DemoAdminModal
-        isOpen={isAdminOpen}
-        submissions={submissions}
-        onClose={() => setIsAdminOpen(false)}
-        onApprove={handleApproveSubmission}
-        onReject={handleRejectSubmission}
-      />
 
       <PosterLightboxModal
         isOpen={isPosterOpen}

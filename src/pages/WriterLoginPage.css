@@ -1,0 +1,16 @@
+.rn-writer-login-page {
+  background-color: var(--color-canvas);
+}
+
+.rn-writer-login-card {
+  border: 1px solid var(--color-sand-200);
+  background-color: var(--color-paper);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+.rn-writer-info-card {
+  border: 1px solid var(--color-sand-200);
+  background: linear-gradient(155deg, #ffffff 0%, #f4f4f5 100%);
+  border-radius: 1.25rem;
+}

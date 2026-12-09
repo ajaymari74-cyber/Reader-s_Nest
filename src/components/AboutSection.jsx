@@ -175,7 +175,7 @@ export default function AboutSection({ volumeCount, openSlots }) {
                 </dl>
               </div>
 
-              <div className="border-t border-white/10 bg-[#081020] px-6 py-3.5 text-[11.5px] text-sand-300 sm:px-8">
+              <div className="border-t border-white/10 bg-[#090e1a] px-6 py-3.5 text-[11.5px] text-sand-300 sm:px-8">
                 ISSN &amp; ISBN Registered Independent Academic Publisher
               </div>
             </div>

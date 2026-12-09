@@ -563,9 +563,30 @@ export const INITIAL_BOOKS = [
   },
 ];
 
+export const DEMO_ACCOUNTS = {
+  writer: {
+    id: 'user1',
+    password: 'user123',
+    role: 'writer',
+    displayName: 'Book Chapter Writer',
+    subtitle: 'Author & Manuscript Uploader',
+    defaultAuthorName: 'Dr. P. Deepika',
+    defaultCollege: 'Assistant Professor, PSG College of Arts & Science',
+    defaultEmail: 'deepika.research@psgcas.ac.in',
+  },
+  owner: {
+    id: 'admin',
+    password: 'admin123',
+    role: 'owner',
+    displayName: 'Website Owner',
+    subtitle: 'Chief Editorial & Approval Admin',
+  },
+};
+
 export const INITIAL_SUBMISSIONS = [
   {
     id: 'RNP-2026-101',
+    submittedBy: 'user1',
     bookId: 'book-1',
     bookTitle: 'Emerging Trends in Artificial Intelligence & Data Science',
     slotNumber: 5,
@@ -578,13 +599,16 @@ export const INITIAL_SUBMISSIONS = [
     coAuthorName: 'Prof. K. Dinesh Kumar',
     editorialRole: 'Author + Academic Reviewer Application',
     feeAmount: 2000,
-    fileName: 'Vision_Transformers_Crop_Disease_RNP.docx',
+    fileName: 'Vision_Transformers_Crop_Disease_RNP.pdf',
     fileSize: '1.8 MB',
     submittedAt: '09 Dec 2026, 11:20 AM',
     status: 'Pending Review',
+    isPaid: false,
+    paymentTxnId: null,
   },
   {
     id: 'RNP-2026-102',
+    submittedBy: 'user1',
     bookId: 'book-2',
     bookTitle: 'Modern Perspectives in English Literature & Cultural Studies',
     slotNumber: 6,
@@ -601,9 +625,12 @@ export const INITIAL_SUBMISSIONS = [
     fileSize: '1.2 MB',
     submittedAt: '09 Dec 2026, 09:45 AM',
     status: 'Pending Review',
+    isPaid: false,
+    paymentTxnId: null,
   },
   {
     id: 'RNP-2026-103',
+    submittedBy: 'user1',
     bookId: 'book-3',
     bookTitle: 'Sustainable Commerce, Finance & Digital Economy',
     slotNumber: 4,
@@ -616,13 +643,16 @@ export const INITIAL_SUBMISSIONS = [
     coAuthorName: 'Dr. N. Gayathri',
     editorialRole: 'Author + Co-Editor Application',
     feeAmount: 2000,
-    fileName: 'FinTech_MSME_Credit_Scoring.docx',
+    fileName: 'FinTech_MSME_Credit_Scoring.pdf',
     fileSize: '2.1 MB',
     submittedAt: '08 Dec 2026, 04:15 PM',
     status: 'Approved',
+    isPaid: false,
+    paymentTxnId: null,
   },
   {
     id: 'RNP-2026-100',
+    submittedBy: 'guest',
     bookId: 'book-7',
     bookTitle: 'Digital Transformation in Management & Entrepreneurship',
     slotNumber: 4,
@@ -639,5 +669,7 @@ export const INITIAL_SUBMISSIONS = [
     fileSize: '640 KB',
     submittedAt: '07 Dec 2026, 02:30 PM',
     status: 'Rejected',
+    isPaid: false,
+    paymentTxnId: null,
   },
 ];

@@ -1,0 +1,19 @@
+.rn-tracking-page {
+  background-color: var(--color-canvas);
+}
+
+.rn-tracking-card {
+  border: 1px solid var(--color-sand-200);
+  background-color: var(--color-paper);
+  border-radius: 1.125rem;
+  box-shadow: var(--shadow-card);
+}
+
+.rn-stepper-line {
+  height: 2px;
+  background-color: var(--color-sand-200);
+}
+
+.rn-stepper-line--done {
+  background-color: var(--color-moss-600);
+}

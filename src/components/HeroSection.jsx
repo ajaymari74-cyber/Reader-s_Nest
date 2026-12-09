@@ -82,7 +82,7 @@ export default function HeroSection({
             </button>
           </div>
 
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] font-medium text-ink-700">
+          <ul className="mt-6 flex flex-col gap-2 text-[13px] font-medium text-ink-700 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2">
             {[
               'Pay ₹1,000 only after approval',
               'Official ISBN & certificate',
@@ -96,15 +96,18 @@ export default function HeroSection({
           </ul>
 
           {/* Clean Hairline Spec Grid */}
-          <dl className="mt-8 grid grid-cols-2 gap-4 border-t border-sand-200 pt-6 sm:grid-cols-4 sm:gap-6">
+          <dl className="mt-7 grid grid-cols-2 gap-3 sm:mt-8 sm:grid-cols-4 sm:gap-4">
             {stats.map((stat) => (
-              <div key={stat.label}>
+              <div
+                key={stat.label}
+                className="flex flex-col justify-between rounded-xl border border-sand-200 bg-paper p-3.5 shadow-2xs"
+              >
                 <dt className="sr-only">{stat.label}</dt>
                 <dd>
-                  <span className="block font-serif text-2xl leading-none font-semibold tracking-[-0.02em] text-ink-950 sm:text-[26px]">
+                  <span className="block font-serif text-2xl leading-none font-semibold tracking-[-0.02em] text-ink-950">
                     {stat.value}
                   </span>
-                  <span className="mt-1.5 block text-[12px] leading-snug font-medium text-ink-500">
+                  <span className="mt-1.5 block text-[11.5px] leading-snug font-medium text-ink-500">
                     {stat.label}
                   </span>
                 </dd>
@@ -170,7 +173,7 @@ export default function HeroSection({
 
             {/* Dedicated Featured Volume Status Strip */}
             {featured && (
-              <div className="border-b border-white/10 bg-[#0f1b33] px-5 py-4 sm:px-6">
+              <div className="border-b border-white/10 bg-[#141e33] px-5 py-4 sm:px-6">
                 <div className="flex items-center justify-between gap-3">
                   <span className="font-mono text-[11px] font-semibold tracking-wider text-brass-300 uppercase">
                     Featured · {featured.volumeCode}
@@ -208,7 +211,7 @@ export default function HeroSection({
             <button
               type="button"
               onClick={onOpenPoster}
-              className="group flex w-full items-center justify-between gap-3 bg-[#081020] px-5 py-3.5 text-left transition-colors hover:bg-[#111e38] sm:px-6"
+              className="group flex w-full items-center justify-between gap-3 bg-[#090e1a] px-5 py-3.5 text-left transition-colors hover:bg-[#1e293b] sm:px-6"
               aria-label="Open the official 2026–27 call for chapters brochure"
             >
               <div className="flex min-w-0 items-center gap-3">

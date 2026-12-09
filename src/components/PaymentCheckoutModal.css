@@ -1,0 +1,14 @@
+.rn-payment-header {
+  background-color: #0b2a5b;
+  color: #ffffff;
+}
+
+.rn-payment-submit {
+  background-color: #1e62d0;
+  color: #ffffff;
+  transition: background-color 180ms ease;
+}
+
+.rn-payment-submit:hover {
+  background-color: #174ea6;
+}

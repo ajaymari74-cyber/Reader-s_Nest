@@ -101,7 +101,7 @@ export default function BooksCatalogSection({
               <ArrowRight className="h-4 w-4 text-brass-300" aria-hidden="true" />
             </button>
           ) : (
-            <div className="flex flex-wrap items-center justify-between gap-3 lg:flex-col lg:items-end lg:gap-2">
+            <div className="flex w-full items-center justify-between gap-3 lg:w-auto lg:flex-col lg:items-end lg:gap-2">
               <span className="text-[12.5px] font-medium text-ink-500">
                 Showing{' '}
                 <strong className="font-semibold text-ink-950">
@@ -353,18 +353,18 @@ export default function BooksCatalogSection({
                         />
                       </div>
 
-                      <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 border-t border-sand-200 pt-2.5 sm:mt-3.5 sm:pt-3">
+                      <div className="mt-2.5 flex flex-col items-start gap-1 border-t border-sand-200 pt-2.5 sm:mt-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:pt-3">
                         <div className="whitespace-nowrap">
-                          <span className="font-serif text-[17px] leading-none font-bold text-ink-950 sm:text-xl">
+                          <span className="font-serif text-[16.5px] leading-none font-bold text-ink-950 sm:text-xl">
                             ₹{book.baseFee.toLocaleString('en-IN')}
                           </span>
-                          <span className="text-[10.5px] text-ink-500 sm:text-[12px]">
+                          <span className="text-[11px] text-ink-500 sm:text-[12px]">
                             {' '}
-                            / ch
+                            / chapter
                           </span>
                         </div>
-                        <span className="rounded bg-sand-50 px-1.5 py-0.5 text-[9.5px] font-semibold text-ink-600 ring-1 ring-sand-200 sm:px-2 sm:text-[11px]">
-                          Co-Author +₹1k
+                        <span className="rounded bg-sand-50 px-1.5 py-0.5 text-[10px] font-semibold text-ink-600 ring-1 ring-sand-200 sm:px-2 sm:text-[11px]">
+                          Co-Author +₹1,000
                         </span>
                       </div>
 

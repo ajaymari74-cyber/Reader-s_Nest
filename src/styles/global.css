@@ -1,45 +1,45 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Lora", Georgia, Cambria, "Times New Roman", serif;
 
-  /* Surface & Paper Palette */
-  --color-canvas: #f8fafc;
+  /* Crisp Neutral Porcelain & White Surfaces */
+  --color-canvas: #fafafa;
   --color-paper: #ffffff;
-  --color-sand-50: #f1f5f9;
+  --color-sand-50: #f4f4f5;
   --color-sand-100: #f1f5f9;
-  --color-sand-200: #e2e8f0;
-  --color-sand-300: #cbd5e1;
-  --color-sand-400: #94a3b8;
+  --color-sand-200: #e4e4e7;
+  --color-sand-300: #d4d4d8;
+  --color-sand-400: #a1a1aa;
 
-  /* Brand Primary: Oxford Royal Navy */
-  --color-ink-950: #0b1324;
-  --color-ink-900: #111c33;
-  --color-ink-800: #1e2d4d;
+  /* Brand Primary: Executive Obsidian Slate */
+  --color-ink-950: #0f172a;
+  --color-ink-900: #18181b;
+  --color-ink-800: #27272a;
   --color-ink-700: #334155;
   --color-ink-600: #475569;
   --color-ink-500: #64748b;
   --color-ink-400: #94a3b8;
   --color-ink-300: #cbd5e1;
 
-  /* Brand Secondary / Accent: Editorial Gold */
+  /* Brand Secondary / Accent: Refined Bronze Gold */
   --color-brass-700: #b45309;
-  --color-brass-600: #d97706;
-  --color-brass-500: #f59e0b;
-  --color-brass-400: #fbbf24;
+  --color-brass-600: #c27803;
+  --color-brass-500: #d97706;
+  --color-brass-400: #f59e0b;
   --color-brass-300: #fcd34d;
   --color-brass-200: #fde68a;
   --color-brass-100: #fef3c7;
   --color-brass-50: #fffbeb;
 
-  /* Brand Rose/Crimson Accent */
+  /* Brand Rose Accent */
   --color-wine-900: #881337;
   --color-wine-800: #9f1239;
   --color-wine-700: #be123c;
   --color-wine-100: #ffe4e6;
 
-  /* Semantic Emerald */
+  /* Semantic Status Green (used strictly for Open/Approved pills) */
   --color-moss-700: #047857;
   --color-moss-600: #059669;
   --color-moss-200: #a7f3d0;
@@ -47,10 +47,10 @@
   --color-moss-50: #ecfdf5;
 
   /* Shadows */
-  --shadow-card: 0 1px 3px rgba(11, 19, 36, 0.05), 0 18px 40px -28px rgba(11, 19, 36, 0.22);
-  --shadow-lift: 0 4px 12px -2px rgba(11, 19, 36, 0.08), 0 24px 50px -24px rgba(11, 19, 36, 0.26);
-  --shadow-book: 0 22px 42px -18px rgba(7, 13, 26, 0.55), 0 8px 16px -8px rgba(7, 13, 26, 0.28);
-  --shadow-modal: 0 36px 90px -24px rgba(7, 13, 26, 0.55);
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 14px 32px -22px rgba(15, 23, 42, 0.16);
+  --shadow-lift: 0 4px 12px -2px rgba(15, 23, 42, 0.07), 0 22px 44px -22px rgba(15, 23, 42, 0.2);
+  --shadow-book: 0 18px 36px -16px rgba(15, 23, 42, 0.42), 0 6px 14px -6px rgba(15, 23, 42, 0.22);
+  --shadow-modal: 0 32px 80px -20px rgba(15, 23, 42, 0.45);
 }
 
 @layer base {
@@ -395,10 +395,10 @@
 
   /* Shared Sub-Page Header Banner */
   .page-header-banner {
-    background: linear-gradient(135deg, #0b1324 0%, #152340 100%);
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     color: #f8fafc;
-    padding-block: 2.75rem;
+    padding-block: 2.5rem;
   }
 
   @media (min-width: 640px) {

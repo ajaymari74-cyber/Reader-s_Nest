@@ -16,10 +16,12 @@ import './ChapterUploadModal.css';
 
 export default function ChapterUploadModal({
   books,
+  currentUser,
   initialBookId,
   initialSlotNumber,
   onClose,
   onSubmitChapter,
+  onOpenTracking,
   onOpenAdminPreview,
 }) {
   const defaultBookId = initialBookId || books[0]?.id || '';
@@ -33,9 +35,15 @@ export default function ChapterUploadModal({
     initialSlotNumber || (defaultOpenSlot ? defaultOpenSlot.slotNumber : '')
   );
   const [chapterTitle, setChapterTitle] = useState('');
-  const [authorName, setAuthorName] = useState('');
-  const [designationCollege, setDesignationCollege] = useState('');
-  const [email, setEmail] = useState('');
+  const [authorName, setAuthorName] = useState(
+    currentUser?.role === 'writer' ? currentUser.defaultAuthorName || '' : ''
+  );
+  const [designationCollege, setDesignationCollege] = useState(
+    currentUser?.role === 'writer' ? currentUser.defaultCollege || '' : ''
+  );
+  const [email, setEmail] = useState(
+    currentUser?.role === 'writer' ? currentUser.defaultEmail || '' : ''
+  );
   const [whatsapp, setWhatsapp] = useState('');
   const [editorialRole, setEditorialRole] = useState(EDITORIAL_ROLES[0]);
   const [hasCoAuthor, setHasCoAuthor] = useState(false);
@@ -180,12 +188,16 @@ export default function ChapterUploadModal({
                     Manuscript received.
                   </h3>
                   <p className="mt-2 max-w-xl text-[13px] leading-6 text-ink-600">
-                    Your chapter has been sent to the Editorial Board for review.
-                    Once approved, you will receive the{' '}
+                    Your chapter has been sent to the{' '}
+                    <strong className="font-semibold text-ink-900">
+                      Website Owner
+                    </strong>{' '}
+                    for approval. Once approved, the{' '}
                     <strong className="font-semibold text-ink-900">
                       ₹{receipt.feeAmount.toLocaleString('en-IN')}
                     </strong>{' '}
-                    payment link by email.
+                    payment page will unlock inside your Writer Tracking
+                    section.
                   </p>
                 </div>
               </div>
@@ -313,17 +325,29 @@ export default function ChapterUploadModal({
               >
                 Back to volumes
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  onOpenAdminPreview();
-                }}
-                className="btn btn-primary w-full sm:w-auto"
-              >
-                <ShieldCheck className="h-4 w-4 text-brass-300" aria-hidden="true" />
-                Review in editorial portal
-              </button>
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onOpenTracking();
+                  }}
+                  className="btn btn-accent w-full sm:w-auto"
+                >
+                  Track Chapter Status
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onOpenAdminPreview();
+                  }}
+                  className="btn btn-primary w-full sm:w-auto"
+                >
+                  <ShieldCheck className="h-4 w-4 text-brass-300" aria-hidden="true" />
+                  Owner Approval Portal
+                </button>
+              </div>
             </div>
           </div>
         </div>
