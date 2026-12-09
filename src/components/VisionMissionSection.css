@@ -1,0 +1,38 @@
+.vision-mission-section {
+  background-color: var(--color-paper);
+  border-bottom: 1px solid var(--color-sand-200);
+}
+
+.vm-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 1rem;
+  border: 1px solid var(--color-sand-200);
+  background-color: var(--color-canvas);
+  padding: 1.5rem;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+@media (min-width: 640px) {
+  .vm-card {
+    padding: 1.75rem;
+  }
+}
+
+.vm-card:hover {
+  border-color: var(--color-brass-300);
+  box-shadow: var(--shadow-card);
+}
+
+.vm-card--navy {
+  background: linear-gradient(155deg, #0b1324 0%, #142240 100%);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f1f5f9;
+}
+
+.vm-card--navy:hover {
+  border-color: rgba(252, 211, 77, 0.45);
+}

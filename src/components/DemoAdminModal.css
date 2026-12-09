@@ -1,0 +1,18 @@
+.rn-admin-header {
+  background-color: var(--color-ink-950);
+  color: #ffffff;
+}
+
+.rn-razorpay-header {
+  background-color: #0b2a5b;
+  color: #ffffff;
+}
+
+.rn-razorpay-pay-btn {
+  background-color: #1e62d0;
+  color: #ffffff;
+}
+
+.rn-razorpay-pay-btn:hover {
+  background-color: #174ea6;
+}

@@ -1,0 +1,16 @@
+.rn-upload-header {
+  background-color: var(--color-ink-950);
+  color: #ffffff;
+}
+
+.rn-dropzone {
+  border: 2px dashed var(--color-sand-300);
+  background-color: var(--color-canvas);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.rn-dropzone--active,
+.rn-dropzone:hover {
+  border-color: var(--color-brass-600);
+  background-color: var(--color-brass-50);
+}

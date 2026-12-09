@@ -1,0 +1,17 @@
+.rn-process-section {
+  background-color: var(--color-sand-50);
+  border-top: 1px solid var(--color-sand-200);
+  border-bottom: 1px solid var(--color-sand-200);
+}
+
+.rn-process-card {
+  border: 1px solid var(--color-sand-200);
+  background-color: var(--color-paper);
+  border-radius: 1rem;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.rn-process-card:hover {
+  border-color: var(--color-brass-300);
+  box-shadow: var(--shadow-card);
+}

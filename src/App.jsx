@@ -1,17 +1,42 @@
 import { useEffect, useState } from 'react';
-import AboutSection from './components/AboutSection';
-import AuthorGuidelinesSection from './components/AuthorGuidelinesSection';
 import BookSlotsModal from './components/BookSlotsModal';
-import BooksCatalogSection from './components/BooksCatalogSection';
 import ChapterUploadModal from './components/ChapterUploadModal';
 import DemoAdminModal from './components/DemoAdminModal';
 import Footer from './components/Footer';
-import HeroSection from './components/HeroSection';
 import Navbar from './components/Navbar';
 import PosterLightboxModal from './components/PosterLightboxModal';
 import { INITIAL_BOOKS, INITIAL_SUBMISSIONS } from './data/booksData';
+import AboutPage from './pages/AboutPage';
+import GuidelinesPage from './pages/GuidelinesPage';
+import HomePage from './pages/HomePage';
+import VolumesPage from './pages/VolumesPage';
+
+const HASH_TO_PAGE = {
+  '': 'home',
+  '#/': 'home',
+  '#home': 'home',
+  '#/volumes': 'volumes',
+  '#catalog': 'volumes',
+  '#/guidelines': 'guidelines',
+  '#guidelines': 'guidelines',
+  '#/about': 'about',
+  '#about': 'about',
+};
+
+const PAGE_TO_HASH = {
+  home: '#/',
+  volumes: '#/volumes',
+  guidelines: '#/guidelines',
+  about: '#/about',
+};
+
+function getInitialPage() {
+  if (typeof window === 'undefined') return 'home';
+  return HASH_TO_PAGE[window.location.hash] || 'home';
+}
 
 export default function App() {
+  const [activePage, setActivePage] = useState(getInitialPage);
   const [books, setBooks] = useState(INITIAL_BOOKS);
   const [submissions, setSubmissions] = useState(INITIAL_SUBMISSIONS);
   const [searchQuery, setSearchQuery] = useState('');
@@ -25,30 +50,38 @@ export default function App() {
   const [isPosterOpen, setIsPosterOpen] = useState(false);
   const [isAdminOpen, setIsAdminOpen] = useState(false);
 
+  useEffect(() => {
+    const handleHashChange = () => {
+      const nextPage = HASH_TO_PAGE[window.location.hash];
+      if (nextPage) {
+        setActivePage(nextPage);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  const handleNavigate = (page) => {
+    const targetHash = PAGE_TO_HASH[page] || '#/';
+    if (window.location.hash !== targetHash) {
+      window.history.pushState(null, '', targetHash);
+    }
+    setActivePage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const pendingCount = submissions.filter(
     (item) => item.status === 'Pending Review'
   ).length;
 
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key !== 'Escape') return;
-      if (isPosterOpen) setIsPosterOpen(false);
-      else if (uploadModalConfig.isOpen)
-        setUploadModalConfig({ isOpen: false, bookId: null, slotNumber: null });
-      else if (selectedBookForSlots) setSelectedBookForSlots(null);
-      else if (isAdminOpen) setIsAdminOpen(false);
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [
-    isPosterOpen,
-    uploadModalConfig.isOpen,
-    selectedBookForSlots,
-    isAdminOpen,
-  ]);
+  const openSlots = books.reduce(
+    (sum, book) =>
+      sum + book.slots.filter((slot) => slot.status === 'Available').length,
+    0
+  );
 
   const handleOpenUpload = (bookId = null, slotNumber = null) => {
-    setSelectedBookForSlots(null);
     setUploadModalConfig({
       isOpen: true,
       bookId,
@@ -65,22 +98,24 @@ export default function App() {
       status: 'Pending Review',
     };
 
-    setSubmissions((prev) => [newSubmission, ...prev]);
+    setSubmissions((previous) => [newSubmission, ...previous]);
     return newSubmission;
   };
 
   const handleApproveSubmission = (submissionId) => {
-    const target = submissions.find((s) => s.id === submissionId);
+    const target = submissions.find((submission) => submission.id === submissionId);
     if (!target) return;
 
-    setSubmissions((prev) =>
-      prev.map((s) =>
-        s.id === submissionId ? { ...s, status: 'Approved' } : s
+    setSubmissions((previous) =>
+      previous.map((submission) =>
+        submission.id === submissionId
+          ? { ...submission, status: 'Approved' }
+          : submission
       )
     );
 
-    setBooks((prevBooks) =>
-      prevBooks.map((book) => {
+    setBooks((previousBooks) =>
+      previousBooks.map((book) => {
         if (book.id !== target.bookId) return book;
         return {
           ...book,
@@ -101,20 +136,32 @@ export default function App() {
   };
 
   const handleRejectSubmission = (submissionId) => {
-    setSubmissions((prev) =>
-      prev.map((s) =>
-        s.id === submissionId ? { ...s, status: 'Rejected' } : s
+    setSubmissions((previous) =>
+      previous.map((submission) =>
+        submission.id === submissionId
+          ? { ...submission, status: 'Rejected' }
+          : submission
       )
     );
   };
 
   const activeBookForSlots = selectedBookForSlots
-    ? books.find((b) => b.id === selectedBookForSlots.id) || selectedBookForSlots
+    ? books.find((book) => book.id === selectedBookForSlots.id) ||
+      selectedBookForSlots
     : null;
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900">
+    <div className="min-h-screen bg-canvas text-ink-900">
+      <a
+        href="#main-content"
+        className="sr-only rounded-full bg-ink-950 px-5 py-3 text-sm font-semibold text-paper focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100]"
+      >
+        Skip to content
+      </a>
+
       <Navbar
+        activePage={activePage}
+        onNavigate={handleNavigate}
         pendingCount={pendingCount}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
@@ -122,35 +169,59 @@ export default function App() {
         onOpenAdmin={() => setIsAdminOpen(true)}
       />
 
-      <main>
-        <HeroSection
-          totalBooks={books.length}
-          onOpenUpload={() => handleOpenUpload()}
-          onOpenPoster={() => setIsPosterOpen(true)}
-        />
+      <main id="main-content">
+        {activePage === 'home' && (
+          <HomePage
+            books={books}
+            openSlots={openSlots}
+            onNavigate={handleNavigate}
+            onViewSlots={(book) => setSelectedBookForSlots(book)}
+            onOpenUpload={handleOpenUpload}
+            onOpenPoster={() => setIsPosterOpen(true)}
+          />
+        )}
 
-        <BooksCatalogSection
-          books={books}
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          onViewSlots={(book) => setSelectedBookForSlots(book)}
-          onUploadForBook={(bookId) => handleOpenUpload(bookId)}
-        />
+        {activePage === 'volumes' && (
+          <VolumesPage
+            books={books}
+            openSlots={openSlots}
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            onNavigate={handleNavigate}
+            onViewSlots={(book) => setSelectedBookForSlots(book)}
+            onOpenUpload={handleOpenUpload}
+          />
+        )}
 
-        <AuthorGuidelinesSection onOpenUpload={() => handleOpenUpload()} />
+        {activePage === 'guidelines' && (
+          <GuidelinesPage
+            onNavigate={handleNavigate}
+            onOpenUpload={handleOpenUpload}
+          />
+        )}
 
-        <AboutSection />
+        {activePage === 'about' && (
+          <AboutPage
+            books={books}
+            openSlots={openSlots}
+            onNavigate={handleNavigate}
+            onOpenUpload={handleOpenUpload}
+            onOpenPoster={() => setIsPosterOpen(true)}
+          />
+        )}
       </main>
 
       <Footer
+        onNavigate={handleNavigate}
         onOpenUpload={() => handleOpenUpload()}
         onOpenAdmin={() => setIsAdminOpen(true)}
+        onOpenPoster={() => setIsPosterOpen(true)}
       />
 
-      {/* Modals */}
       <BookSlotsModal
         book={activeBookForSlots}
         onClose={() => setSelectedBookForSlots(null)}
+        closeOnEscape={!uploadModalConfig.isOpen}
         onClaimSlot={(bookId, slotNumber) =>
           handleOpenUpload(bookId, slotNumber)
         }
@@ -159,7 +230,9 @@ export default function App() {
 
       {uploadModalConfig.isOpen && (
         <ChapterUploadModal
-          key={`${uploadModalConfig.bookId || 'default'}-${uploadModalConfig.slotNumber || 'auto'}`}
+          key={`${uploadModalConfig.bookId || 'default'}-${
+            uploadModalConfig.slotNumber || 'auto'
+          }`}
           books={books}
           initialBookId={uploadModalConfig.bookId}
           initialSlotNumber={uploadModalConfig.slotNumber}
@@ -171,7 +244,10 @@ export default function App() {
             })
           }
           onSubmitChapter={handleSubmitChapter}
-          onOpenAdminPreview={() => setIsAdminOpen(true)}
+          onOpenAdminPreview={() => {
+            setSelectedBookForSlots(null);
+            setIsAdminOpen(true);
+          }}
         />
       )}
 

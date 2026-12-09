@@ -1,0 +1,24 @@
+.rn-catalog-section {
+  background-color: var(--color-canvas);
+  border-bottom: 1px solid var(--color-sand-200);
+}
+
+.rn-book-stage {
+  background-color: #f1f5f9;
+  border-bottom: 1px solid var(--color-sand-200);
+}
+
+.rn-book-card {
+  height: 100%;
+  border: 1px solid var(--color-sand-200);
+  background-color: var(--color-paper);
+}
+
+.rn-book-card:hover {
+  border-color: var(--color-brass-300);
+  box-shadow: var(--shadow-lift);
+}
+
+.rn-book-title-clamp {
+  min-height: 2.6em;
+}

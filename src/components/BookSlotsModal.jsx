@@ -9,106 +9,150 @@ import {
   User,
   X,
 } from 'lucide-react';
+import Modal from './ui/Modal';
+import './BookSlotsModal.css';
 
 export default function BookSlotsModal({
   book,
   onClose,
+  closeOnEscape = true,
   onClaimSlot,
   onUploadChapter,
 }) {
   if (!book) return null;
 
-  const filledCount = book.slots.filter((s) => s.status === 'Booked').length;
+  const filledCount = book.slots.filter((slot) => slot.status === 'Booked').length;
   const availableCount = book.slots.length - filledCount;
+  const progressPercent = Math.round((filledCount / book.slots.length) * 100);
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/70 p-0 backdrop-blur-xs sm:items-center sm:p-4"
-      onClick={onClose}
+    <Modal
+      open={Boolean(book)}
+      onClose={onClose}
+      labelledBy="book-slots-title"
+      panelClassName="max-w-5xl"
+      closeOnEscape={closeOnEscape}
     >
-      <div
-        className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl sm:rounded-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-slate-200 bg-[#0F172A] px-5 py-4 text-white sm:px-6 sm:py-5">
-          <div className="flex items-center gap-4">
-            <img
-              src={book.cover}
-              alt={book.title}
-              className="hidden h-20 w-15 rounded-md border border-white/20 object-cover shadow-md sm:block"
-            />
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded bg-amber-500 px-2 py-0.5 text-[11px] font-bold text-slate-950 uppercase">
-                  {book.volumeCode}
-                </span>
-                <span className="rounded bg-white/10 px-2 py-0.5 text-[11px] font-medium text-slate-200">
-                  {book.category}
-                </span>
-                <span className="rounded bg-emerald-500/20 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
-                  {book.isbnStatus}
-                </span>
-              </div>
-              <h3 className="mt-1.5 font-serif text-lg font-bold text-white sm:text-2xl">
-                {book.title}
-              </h3>
-              <p className="mt-1 text-xs text-slate-300 sm:text-sm">
-                Editor: <strong className="text-white">{book.editor}</strong> •{' '}
-                {book.editorAffiliation}
-              </p>
+      <header className="relative shrink-0 bg-ink-950 text-sand-200">
+        <div className="flex items-start gap-4 px-5 pt-5 pb-5 sm:gap-5 sm:px-8 sm:pt-6 sm:pb-6">
+          <img
+            src={book.cover}
+            alt={`${book.title} cover`}
+            width="640"
+            height="853"
+            className="hidden h-[126px] w-[94px] shrink-0 rounded-r-md rounded-l-sm border border-white/15 object-cover shadow-book sm:block"
+          />
+
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="rounded-full bg-brass-400 px-2 py-0.5 font-mono text-[9px] font-bold tracking-[0.08em] text-ink-950 uppercase">
+                {book.volumeCode}
+              </span>
+              <span className="rounded-full border border-white/10 bg-white/[0.07] px-2 py-0.5 text-[9.5px] font-semibold text-sand-200">
+                {book.category}
+              </span>
+              <span className="rounded-full border border-moss-600/40 bg-moss-600/10 px-2 py-0.5 text-[9.5px] font-semibold text-moss-200">
+                {book.isbnStatus}
+              </span>
             </div>
+
+            <h2
+              id="book-slots-title"
+              className="mt-2.5 max-w-3xl font-serif text-[21px] leading-[1.2] font-semibold text-paper sm:text-[28px]"
+            >
+              {book.title}
+            </h2>
+            <p className="mt-1.5 text-[11px] leading-5 text-sand-300 sm:text-[12px]">
+              Edited by{' '}
+              <strong className="font-semibold text-sand-100">
+                {book.editor}
+              </strong>{' '}
+              <span className="text-sand-400">·</span> {book.editorAffiliation}
+            </p>
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close modal"
-            className="rounded-lg bg-white/10 p-2 text-slate-300 transition-colors hover:bg-white/20 hover:text-white"
+            aria-label="Close volume details"
+            className="btn-icon-dark -mt-1 -mr-1"
           >
-            <X className="h-5 w-5" />
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
-        {/* Scrollable Body */}
-        <div className="custom-scrollbar flex-1 overflow-y-auto p-5 sm:p-6">
-          <div className="grid gap-6 lg:grid-cols-12">
+        <div className="flex flex-col gap-2.5 border-t border-white/10 px-5 py-3 text-[10.5px] font-medium text-sand-300 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:px-8">
+          <span className="inline-flex items-center gap-1.5">
+            <Layers className="h-3.5 w-3.5 text-brass-300" aria-hidden="true" />
+            {availableCount} of {book.slots.length} slots open
+          </span>
+          <div className="flex min-w-[140px] flex-1 items-center gap-2.5">
+            <div
+              className="h-1 flex-1 overflow-hidden rounded-full bg-white/10"
+              role="progressbar"
+              aria-label={`${filledCount} of ${book.slots.length} chapter slots reserved`}
+              aria-valuemin={0}
+              aria-valuemax={book.slots.length}
+              aria-valuenow={filledCount}
+            >
+              <div
+                className="h-full rounded-full bg-brass-400"
+                style={{ width: `${progressPercent}%` }}
+              />
+            </div>
+            <span className="shrink-0 text-[9.5px] text-sand-400">
+              {progressPercent}% reserved
+            </span>
+          </div>
+          <span className="inline-flex items-center gap-1.5">
+            <Calendar className="h-3.5 w-3.5 text-brass-300" aria-hidden="true" />
+            Deadline {book.submissionDeadline}
+          </span>
+        </div>
+      </header>
+
+      <div className="custom-scrollbar flex-1 overflow-y-auto bg-canvas">
+        <div className="p-5 sm:p-8">
+          <div className="grid gap-7 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <h4 className="flex items-center gap-2 font-serif text-base font-bold text-slate-900 sm:text-lg">
-                <BookOpen className="h-4 w-4 text-amber-600" />
-                Volume Scope &amp; Details
-              </h4>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              <h3 className="text-[9.5px] font-bold tracking-[0.16em] text-brass-700 uppercase">
+                About this volume
+              </h3>
+              <p className="mt-2.5 text-[13px] leading-6 text-ink-600 sm:text-[13.5px]">
                 {book.description}
               </p>
 
-              <div className="mt-4 flex flex-wrap gap-2.5 text-xs font-medium text-slate-700">
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5">
-                  <FileText className="h-3.5 w-3.5 text-amber-600" />
-                  Style: {book.citationStyle}
+              <div className="mt-5 flex flex-wrap gap-2">
+                <span className="chip">
+                  <FileText className="h-3.5 w-3.5 text-brass-700" aria-hidden="true" />
+                  {book.citationStyle}
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5">
-                  <Calendar className="h-3.5 w-3.5 text-amber-600" />
-                  Deadline: {book.submissionDeadline}
+                <span className="chip">
+                  <Calendar className="h-3.5 w-3.5 text-brass-700" aria-hidden="true" />
+                  {book.submissionDeadline}
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-emerald-800">
-                  <Layers className="h-3.5 w-3.5 text-emerald-600" />
-                  {filledCount} Filled • {availableCount} Available
+                <span className="chip chip-moss">
+                  <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                  {filledCount} reserved · {availableCount} open
                 </span>
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 lg:col-span-5">
-              <h4 className="text-xs font-bold tracking-wider text-amber-700 uppercase">
-                Suggested Sub-Themes
-              </h4>
-              <ul className="mt-2.5 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-1">
+            <div className="rounded-2xl border border-sand-200 bg-paper p-4 sm:p-5 lg:col-span-5">
+              <h3 className="flex items-center gap-2 text-[9.5px] font-bold tracking-[0.16em] text-brass-700 uppercase">
+                <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                Suggested sub-themes
+              </h3>
+              <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
                 {book.subThemes.map((theme) => (
                   <li
                     key={theme}
-                    className="flex items-start gap-2 text-xs font-medium text-slate-700"
+                    className="flex items-start gap-2 text-[11.5px] leading-5 font-medium text-ink-700"
                   >
-                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
+                    <CheckCircle2
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brass-600"
+                      aria-hidden="true"
+                    />
                     <span>{theme}</span>
                   </li>
                 ))}
@@ -116,25 +160,29 @@ export default function BookSlotsModal({
             </div>
           </div>
 
-          {/* 12 Chapter Slots */}
-          <div className="mt-6 border-t border-slate-200 pt-6">
-            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div className="mt-8 border-t border-sand-200 pt-6">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h4 className="font-serif text-lg font-bold text-slate-900">
-                  Author Chapter Slots (Slot 01 – Slot 12)
-                </h4>
-                <p className="text-xs text-slate-500">
-                  Select any open slot below to upload your manuscript. Fee:
-                  ₹1,000 per chapter (payable after approval).
+                <span className="text-[9.5px] font-bold tracking-[0.16em] text-brass-700 uppercase">
+                  Slot availability
+                </span>
+                <h3 className="mt-1 font-serif text-xl font-semibold text-ink-950">
+                  Author chapter slots
+                </h3>
+                <p className="mt-1 max-w-xl text-[11.5px] leading-5 text-ink-500">
+                  12 slots per volume. Select any open slot to upload your
+                  manuscript — ₹
+                  {book.baseFee.toLocaleString('en-IN')} per chapter, payable only
+                  after approval.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => onUploadChapter(book.id)}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-amber-600 px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-amber-700"
+                className="btn btn-primary btn-sm shrink-0"
               >
-                Submit Chapter to This Volume
-                <ArrowRight className="h-3.5 w-3.5" />
+                Submit chapter
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
 
@@ -147,29 +195,35 @@ export default function BookSlotsModal({
                   return (
                     <div
                       key={slot.slotNumber}
-                      className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-4"
+                      className="flex min-h-[128px] flex-col justify-between rounded-2xl border border-sand-200 bg-paper p-4"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-bold tracking-wider text-slate-500 uppercase">
+                          <span className="font-mono text-[9.5px] font-bold tracking-[0.1em] text-ink-400 uppercase">
                             {slotLabel}
                           </span>
-                          <span className="inline-flex items-center gap-1 rounded bg-slate-200/80 px-2 py-0.5 text-[11px] font-semibold text-slate-700">
-                            <CheckCircle2 className="h-3 w-3 text-emerald-600" />
-                            Booked / Approved
+                          <span className="inline-flex items-center gap-1 rounded-full bg-sand-100 px-2 py-0.5 text-[9px] font-semibold text-ink-600">
+                            <CheckCircle2
+                              className="h-3 w-3 text-moss-600"
+                              aria-hidden="true"
+                            />
+                            Reserved
                           </span>
                         </div>
-                        <p className="mt-2 line-clamp-2 text-xs leading-snug font-semibold text-slate-900">
+                        <p className="mt-2 line-clamp-3 font-serif text-[12.5px] leading-snug font-semibold text-ink-900">
                           “{slot.chapterTitle}”
                         </p>
                       </div>
 
-                      <div className="mt-3 border-t border-slate-200/70 pt-2.5 text-xs text-slate-600">
-                        <div className="flex items-center gap-1.5 font-semibold text-slate-800">
-                          <User className="h-3.5 w-3.5 text-amber-600" />
+                      <div className="mt-2.5 border-t border-sand-200/70 pt-2.5">
+                        <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-ink-800">
+                          <User
+                            className="h-3.5 w-3.5 text-brass-700"
+                            aria-hidden="true"
+                          />
                           <span>{slot.authorName}</span>
                         </div>
-                        <p className="mt-0.5 truncate pl-5 text-[11px] text-slate-500">
+                        <p className="mt-0.5 pl-5 text-[9.5px] leading-4 text-ink-500">
                           {slot.designation}, {slot.institution}
                         </p>
                       </div>
@@ -182,26 +236,26 @@ export default function BookSlotsModal({
                     key={slot.slotNumber}
                     type="button"
                     onClick={() => onClaimSlot(book.id, slot.slotNumber)}
-                    className="group flex flex-col justify-between rounded-xl border border-dashed border-amber-400 bg-amber-50/40 p-4 text-left transition-all hover:border-amber-600 hover:bg-amber-50"
+                    className="group flex min-h-[128px] flex-col justify-between rounded-2xl border border-dashed border-brass-400/80 bg-brass-50/60 p-4 text-left transition-colors hover:border-brass-600 hover:bg-brass-50"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold tracking-wider text-amber-900 uppercase">
+                        <span className="font-mono text-[9.5px] font-bold tracking-[0.1em] text-brass-700 uppercase">
                           {slotLabel}
                         </span>
-                        <span className="rounded bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800">
+                        <span className="rounded-full bg-moss-100 px-2 py-0.5 text-[9px] font-bold text-moss-700">
                           Available
                         </span>
                       </div>
-                      <p className="mt-2.5 text-sm font-semibold text-slate-900">
-                        Available — Click to Claim &amp; Upload
+                      <p className="mt-2 font-serif text-[13px] leading-snug font-semibold text-ink-900">
+                        Open for a new chapter
                       </p>
                     </div>
 
-                    <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 group-hover:text-amber-800">
-                      <PlusCircle className="h-4 w-4" />
-                      <span>Claim {slotLabel}</span>
-                    </div>
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-[10.5px] font-bold text-brass-700 transition-colors group-hover:text-brass-800">
+                      <PlusCircle className="h-4 w-4" aria-hidden="true" />
+                      Claim {slotLabel}
+                    </span>
                   </button>
                 );
               })}
@@ -209,6 +263,25 @@ export default function BookSlotsModal({
           </div>
         </div>
       </div>
-    </div>
+
+      <div className="flex shrink-0 items-center justify-between gap-3 border-t border-sand-200 bg-paper px-5 py-3 sm:hidden">
+        <div>
+          <span className="block text-[8.5px] font-bold tracking-[0.12em] text-ink-500 uppercase">
+            Chapter fee
+          </span>
+          <span className="mt-0.5 block font-serif text-lg leading-none font-semibold text-ink-950">
+            ₹{book.baseFee.toLocaleString('en-IN')}
+          </span>
+        </div>
+        <button
+          type="button"
+          onClick={() => onUploadChapter(book.id)}
+          className="btn btn-accent h-10 px-4 text-[12px]"
+        >
+          Submit chapter
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+      </div>
+    </Modal>
   );
 }

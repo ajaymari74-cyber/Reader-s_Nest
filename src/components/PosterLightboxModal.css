@@ -1,0 +1,9 @@
+.rn-poster-header,
+.rn-poster-footer {
+  background-color: var(--color-ink-950);
+  color: #ffffff;
+}
+
+.rn-poster-stage {
+  background-color: #070d1a;
+}

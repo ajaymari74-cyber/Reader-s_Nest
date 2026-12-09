@@ -1,0 +1,10 @@
+.rn-closing-section {
+  background-color: var(--color-ink-950);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rn-closing-banner {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(135deg, #111c33 0%, #0b1324 100%);
+  border-radius: 1rem;
+}

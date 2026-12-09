@@ -7,111 +7,177 @@ import {
   Phone,
   Target,
 } from 'lucide-react';
+import './AboutSection.css';
 
-export default function AboutSection() {
+export default function AboutSection({ volumeCount, openSlots }) {
   const pillars = [
     {
       icon: BookMarked,
       tag: 'Publishing House',
       title: 'About Readers Nest Publication',
       description:
-        'An independent academic book publisher serving Arts & Science colleges, engineering institutions, and university departments with structured edited volumes and ISBN registration.',
+        'An independent academic book publisher serving Arts & Science colleges, engineering institutes, and university departments with ISBN-registered edited books.',
     },
     {
       icon: Compass,
       tag: 'Our Vision',
-      title: 'Accessible Scholarly Publishing',
+      title: 'Accessible ISBN Book Publishing',
       description:
-        'To give postgraduate students, doctoral scholars, and teaching faculty a credible, affordable, and transparent platform to publish peer-reviewed book chapters.',
+        'To make peer-reviewed book chapter publishing simple and affordable for PG students, Ph.D. scholars, and teaching faculty.',
     },
     {
       icon: Target,
       tag: 'Our Mission',
-      title: 'Timely Review & Print Quality',
+      title: 'Fast Review & Proper Attribution',
       description:
-        'To maintain clear editorial timelines, strict originality checks, proper citation formatting, and prompt issuance of ISBN records and publication certificates.',
+        'To complete initial editorial screening within 48 hours, verify originality, and deliver ISBN records and publication certificates on time.',
     },
   ];
 
   return (
-    <section id="about" className="border-b border-slate-200 bg-white py-14 sm:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <span className="text-xs font-bold tracking-wider text-amber-700 uppercase">
-            About the Publisher
-          </span>
-          <h2 className="mt-1.5 font-serif text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-            Credible Academic Publishing Without Hidden Delays
-          </h2>
-        </div>
+    <section
+      id="about"
+      className="rn-about-section py-14 sm:py-20"
+    >
+      <div className="shell">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-7">
+            <span className="eyebrow">About the Press</span>
+            <h2 className="display-lg mt-2.5 max-w-2xl text-ink-950">
+              Academic book publishing with clear timelines.
+            </h2>
+            <p className="lede mt-3.5 max-w-xl">
+              Readers Nest Publication publishes edited volumes with ISBN
+              registration for college faculty and research scholars.
+            </p>
 
-        {/* 3-Column Clean Editorial Cards */}
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
-          {pillars.map((item) => {
-            const Icon = item.icon;
-            return (
-              <article
-                key={item.title}
-                className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-6 transition-colors hover:border-slate-300 hover:bg-white"
-              >
+            <div className="mt-8 border-t border-sand-200">
+              {pillars.map((pillar) => {
+                const Icon = pillar.icon;
+                return (
+                  <article
+                    key={pillar.title}
+                    className="grid grid-cols-[auto_1fr] gap-4 border-b border-sand-200 py-5 sm:gap-5"
+                  >
+                    <div className="icon-tile">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <span className="text-[11px] font-bold tracking-[0.12em] text-brass-700 uppercase">
+                        {pillar.tag}
+                      </span>
+                      <h3 className="mt-1 font-serif text-xl font-semibold text-ink-950">
+                        {pillar.title}
+                      </h3>
+                      <p className="mt-1.5 max-w-xl text-[14px] leading-relaxed text-ink-600">
+                        {pillar.description}
+                      </p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="rn-about-desk-card overflow-hidden rounded-2xl text-sand-100">
+              <div className="p-6 sm:p-8">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-900">
-                    <Icon className="h-5 w-5 text-amber-600" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/8 text-brass-300">
+                    <Building2 className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <span className="text-xs font-bold tracking-wider text-slate-500 uppercase">
-                    {item.tag}
+                  <span className="text-[11px] font-bold tracking-[0.14em] text-brass-300 uppercase">
+                    Editorial Desk
                   </span>
                 </div>
-                <h3 className="mt-4 font-serif text-lg font-bold text-slate-900">
-                  {item.title}
+
+                <h3 className="mt-4 font-serif text-2xl leading-tight font-semibold text-white">
+                  Contact our editorial &amp; ISBN desk.
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  {item.description}
+                <p className="mt-2.5 text-[13.5px] leading-relaxed text-sand-200">
+                  For edited volume proposals, department bulk submissions, or
+                  manuscript status updates, contact our desk directly.
                 </p>
-              </article>
-            );
-          })}
-        </div>
 
-        {/* Official Contact & Editorial Office Strip */}
-        <div className="mt-8 rounded-xl border border-slate-800 bg-[#0F172A] p-5 text-white sm:p-6">
-          <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
-            <div className="flex items-start gap-3.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-500/15 text-amber-400">
-                <Building2 className="h-5 w-5" />
+                <div className="mt-6 space-y-2.5">
+                  <a
+                    href="mailto:info@readersnestpublication.in"
+                    className="flex items-center gap-3 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 transition-colors hover:border-brass-300/50 hover:bg-white/[0.08]"
+                  >
+                    <Mail
+                      className="h-4 w-4 shrink-0 text-brass-300"
+                      aria-hidden="true"
+                    />
+                    <span className="min-w-0">
+                      <span className="block text-[10.5px] font-bold tracking-wider text-sand-300 uppercase">
+                        Email the Desk
+                      </span>
+                      <span className="mt-0.5 block truncate text-[13.5px] font-medium text-white">
+                        info@readersnestpublication.in
+                      </span>
+                    </span>
+                  </a>
+
+                  <a
+                    href="tel:+919626660242"
+                    className="flex items-center gap-3 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 transition-colors hover:border-brass-300/50 hover:bg-white/[0.08]"
+                  >
+                    <Phone
+                      className="h-4 w-4 shrink-0 text-brass-300"
+                      aria-hidden="true"
+                    />
+                    <span className="min-w-0">
+                      <span className="block text-[10.5px] font-bold tracking-wider text-sand-300 uppercase">
+                        Call or WhatsApp
+                      </span>
+                      <span className="mt-0.5 block text-[13.5px] font-medium text-white">
+                        +91 96266 60242
+                      </span>
+                    </span>
+                  </a>
+                </div>
+
+                <a
+                  href="https://wa.me/919626660242"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4 inline-flex items-center gap-2 rounded-lg border border-moss-600/40 bg-moss-700/25 px-3.5 py-2 text-[12px] font-semibold text-moss-100 transition-colors hover:bg-moss-700/40"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  WhatsApp Support Active
+                </a>
+
+                <dl className="mt-7 grid grid-cols-3 gap-3 border-t border-white/10 pt-5">
+                  <div>
+                    <dt className="text-[10.5px] font-semibold tracking-wider text-sand-300 uppercase">
+                      Volumes
+                    </dt>
+                    <dd className="mt-1 font-serif text-2xl font-semibold text-white">
+                      {volumeCount}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[10.5px] font-semibold tracking-wider text-sand-300 uppercase">
+                      Open Slots
+                    </dt>
+                    <dd className="mt-1 font-serif text-2xl font-semibold text-white">
+                      {openSlots}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[10.5px] font-semibold tracking-wider text-sand-300 uppercase">
+                      Per Book
+                    </dt>
+                    <dd className="mt-1 font-serif text-2xl font-semibold text-white">
+                      12
+                    </dd>
+                  </div>
+                </dl>
               </div>
-              <div>
-                <h3 className="text-sm font-bold text-white sm:text-base">
-                  Editorial &amp; ISBN Processing Desk
-                </h3>
-                <p className="mt-0.5 text-xs text-slate-300 sm:text-sm">
-                  For volume proposals, bulk college submissions, or chapter
-                  status queries, contact our desk directly.
-                </p>
+
+              <div className="border-t border-white/10 bg-[#081020] px-6 py-3.5 text-[11.5px] text-sand-300 sm:px-8">
+                ISSN &amp; ISBN Registered Independent Academic Publisher
               </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-              <a
-                href="mailto:info@readersnestpublication.in"
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:border-amber-400 sm:text-sm"
-              >
-                <Mail className="h-4 w-4 text-amber-400" />
-                info@readersnestpublication.in
-              </a>
-
-              <a
-                href="tel:+919626660242"
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:border-amber-400 sm:text-sm"
-              >
-                <Phone className="h-4 w-4 text-amber-400" />
-                +91 96266 60242
-              </a>
-
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600/20 px-3 py-2 text-xs font-semibold text-emerald-300 ring-1 ring-emerald-500/30">
-                <MessageCircle className="h-3.5 w-3.5" />
-                WhatsApp Active
-              </span>
             </div>
           </div>
         </div>

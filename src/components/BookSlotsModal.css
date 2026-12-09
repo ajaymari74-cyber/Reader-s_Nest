@@ -1,0 +1,14 @@
+.rn-slots-header {
+  background-color: var(--color-ink-950);
+  color: var(--color-sand-200);
+}
+
+.rn-slot-card--available {
+  border: 1.5px dashed var(--color-brass-400);
+  background-color: var(--color-brass-50);
+}
+
+.rn-slot-card--available:hover {
+  border-color: var(--color-brass-600);
+  background-color: var(--color-brass-100);
+}

@@ -1,71 +1,72 @@
 import { Download, Upload, X } from 'lucide-react';
+import Modal from './ui/Modal';
+import './PosterLightboxModal.css';
 
-export default function PosterLightboxModal({
-  isOpen,
-  onClose,
-  onOpenUpload,
-}) {
-  if (!isOpen) return null;
-
+export default function PosterLightboxModal({ isOpen, onClose, onOpenUpload }) {
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-3 backdrop-blur-sm sm:p-4"
-      onClick={onClose}
+    <Modal
+      open={isOpen}
+      onClose={onClose}
+      labelledBy="poster-title"
+      panelClassName="max-w-3xl"
     >
-      <div
-        className="relative flex max-h-[94vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center justify-between border-b border-slate-800 px-5 py-3.5 text-white">
-          <div>
-            <span className="text-[11px] font-bold tracking-wider text-amber-400 uppercase">
-              Call for Book Chapters
-            </span>
-            <h3 className="font-serif text-base font-bold sm:text-lg">
-              Readers Nest Publication — Official Brochure
-            </h3>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close poster lightbox"
-            className="rounded-lg bg-white/10 p-2 text-slate-300 hover:bg-white/20 hover:text-white"
+      <header className="flex shrink-0 items-start justify-between gap-4 border-b border-white/10 bg-ink-950 px-5 py-4 text-white sm:px-7">
+        <div className="min-w-0">
+          <span className="text-[9px] font-bold tracking-[0.16em] text-brass-300 uppercase">
+            Call for book chapters
+          </span>
+          <h2
+            id="poster-title"
+            className="mt-1 font-serif text-lg leading-tight font-semibold text-paper sm:text-xl"
           >
-            <X className="h-5 w-5" />
-          </button>
+            Official 2026–27 brochure
+          </h2>
+          <p className="mt-0.5 text-[10.5px] text-sand-400">
+            Readers Nest Publication · Independent academic press
+          </p>
         </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close brochure"
+          className="btn-icon-dark"
+        >
+          <X className="h-5 w-5" aria-hidden="true" />
+        </button>
+      </header>
 
-        <div className="custom-scrollbar flex-1 overflow-y-auto bg-slate-950 p-4 text-center">
-          <img
-            src="/Sample_adverteshmentBanner.jpeg"
-            alt="Readers Nest Publication Full Call for Book Chapters Poster"
-            className="mx-auto max-h-[72vh] w-auto rounded-lg border border-slate-700 shadow-xl"
-          />
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 bg-slate-900 px-5 py-3.5">
-          <a
-            href="/Sample_adverteshmentBanner.jpeg"
-            download="Readers_Nest_Call_For_Chapters.jpeg"
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-700"
-          >
-            <Download className="h-4 w-4 text-amber-400" />
-            Download Brochure
-          </a>
-
-          <button
-            type="button"
-            onClick={() => {
-              onClose();
-              onOpenUpload();
-            }}
-            className="inline-flex items-center gap-2 rounded-lg bg-amber-600 px-4 py-2 text-xs font-bold text-white hover:bg-amber-700"
-          >
-            <Upload className="h-4 w-4" />
-            Submit Chapter Now
-          </button>
-        </div>
+      <div className="custom-scrollbar flex-1 overflow-y-auto bg-[#070d1a] p-4 text-center sm:p-6">
+        <img
+          src="/Sample_adverteshmentBanner.jpeg"
+          alt="Readers Nest Publication official call for book chapters brochure with submission guidelines and fee details"
+          width="850"
+          height="1280"
+          className="mx-auto max-h-[66dvh] w-auto rounded-xl border border-white/10 shadow-2xl"
+        />
       </div>
-    </div>
+
+      <footer className="flex shrink-0 flex-col gap-2.5 border-t border-white/10 bg-ink-950 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+        <a
+          href="/Sample_adverteshmentBanner.jpeg"
+          download="Readers_Nest_Call_For_Chapters.jpeg"
+          className="btn btn-outline-light h-10 w-full text-[12px] sm:w-auto"
+        >
+          <Download className="h-4 w-4 text-brass-300" aria-hidden="true" />
+          Download brochure
+        </a>
+
+        <button
+          type="button"
+          onClick={() => {
+            onClose();
+            onOpenUpload();
+          }}
+          className="btn btn-accent h-10 w-full text-[12px] sm:w-auto"
+        >
+          <Upload className="h-4 w-4" aria-hidden="true" />
+          Submit chapter now
+        </button>
+      </footer>
+    </Modal>
   );
 }
